@@ -23,7 +23,3 @@ Version 2.1 was a long time in the making and is now available! This version inc
 * Connection variables, such as $server, will expand correctly now. Previously these would only contain a value if the value was provided explicitly, but when the value was provided explicitly by the driver definition, the value would be null.
 * Fixed inability to start jsqsh if a driver throws an error (java.lang.Error) while being loaded.
 * Fixed handling of Hive DECIMAL type
-
-# Awesome Screenshot
-![Awesome Screenshot](https://drive.google.com/file/d/0B1E4UP0JNM6GS0h4QUR0S0UxczA/view?usp=sharing)
-
