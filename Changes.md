@@ -9,24 +9,24 @@ Once again, a long wait between releases!
 * Jsqsh JNI libraries are now built into the jar, plus added support for Power Linux 64bit
 * New interactive connection setup wizards! This consists of the following:
  * First time startup of jsqsh will enter the setup wizard
- * The --setup startup option can enter the setup wizard
- * "\setup" command can enter the setup wizard
- * "\connect --setup" enters the connection setup wizard
- * "\drivers --setup" enters the driver setup wizard
-* Each JDBC driver may provide its own class path. This class path can be set via the driver setup wizard, and may include environment variables, such as "${ORACLE_HOME}/jdbc".
-* Each JDBC driver may now specify identifier normalization rules. For example, if an object name like MyTable is normalized to MYTABLE or mytable when stored in the catalogs. This allows the metadata commands like \show and \describe to work smarter.
-* Each JDBC driver can optionally specify a query to run to determine the current schema for the session.  This allows metadata commands like \show and \describe to work smarter.
-* The !N history recall now allows negative values, so "!-2" means you want to edit query you executed two queries prior.
-* New variables $dflt_driver, $dflt_username, $dflt_database available to provide defaults for connection arguments that are not supplied.
-* Added new -X,--exit-value startup flag to indicate to jsqsh what to use for its exit status. The default value is "total" (--exit-value="total") in which the exist status it the total number of failed jsqsh commands. The value "last" indicates that the last executed statement determines the exit status
-* Added ${max_rowsaffected} to deal with buggy drivers (Hive) that don't properly indicate when they are done sending results to the client.
+ * The **--setup** startup option can enter the setup wizard
+ * **\setup** command can enter the setup wizard
+ * **\connect --setup** enters the connection setup wizard
+ * **\drivers --setup** enters the driver setup wizard
+* Each JDBC driver may provide its own class path. This class path can be set via the driver setup wizard, and may include environment variables, such as **${ORACLE_HOME}/jdbc**.
+* Each JDBC driver may now specify identifier normalization rules. For example, if an object name like MyTable is normalized to MYTABLE or mytable when stored in the catalogs. This allows the metadata commands like **\show** and **\describe** to work smarter.
+* Each JDBC driver can optionally specify a query to run to determine the current schema for the session.  This allows metadata commands like **\show** and **\describe** to work smarter.
+* The **!N** history recall now allows negative values, so "**!-2**" means you want to edit query you executed two queries prior.
+* New variables **$dflt_driver**, **$dflt_username**, **$dflt_database** available to provide defaults for connection arguments that are not supplied.
+* Added new **-X**,**--exit-value** startup flag to indicate to jsqsh what to use for its exit status. The default value is "total" (**--exit-value="total"**) in which the exist status it the total number of failed jsqsh commands. The value "last" indicates that the last executed statement determines the exit status
+* Added **${max_rowsaffected}** to deal with buggy drivers (Hive) that don't properly indicate when they are done sending results to the client.
 
 ## Bug Fixes
 
 * Improved the PL/SQL determination of whether or not ';' is a statement terminator.
 * The visual timer is better about clearing itself before results are displayed
 * JSqsh will try to recognize tabs that come from a cut and paste operation and avoid doing tab completion under those circumstances.
-* Connection variables, such as $server, will expand correctly now. Previously these would only contain a value if the value was provided explicitly, but when the value was provided explicitly by the driver definition, the value would be null.
+* Connection variables, such as **$server**, will expand correctly now. Previously these would only contain a value if the value was provided explicitly, but when the value was provided explicitly by the driver definition, the value would be null.
 * Fixed inability to start jsqsh if a driver throws an error (java.lang.Error) while being loaded.
 * Fixed handling of Hive DECIMAL type
 
@@ -39,8 +39,8 @@ It's been a long long time since the last release. This is primarily because the
 The following features have been added since the previous release.
 
 * The command terminator may now end a jsqsh command. For example, the following are now legal:
->      1> \echo hello how are you;
-     hello how are you
+    1> \echo hello how are you;
+    hello how are you
 * Added new SQL display style **json**
 * Added **${histid}** variable that contains the current buffer number you are working on. Really useful for adding to your prompt.
 * Added support for ARRAY data type and hopefully better support for unrecognized data types.
@@ -48,12 +48,12 @@ The following features have been added since the previous release.
 * Added **\prepare** command. The command is mostly used for diagnosing JDBC driver issues/functionality and prepares a SQL statement against the server than displays metadata about the prepared statement, such as what the final result set will look like and the data types of any parameter markers.
 * Added **${fetchsize}** variable to set the JDBC Statement.fetchSize() property.
 * Added **${editing_mode}** to allow you to set the editing keymap. Currently this is only supported by JLine, so to switch to "vi" mode, do:
->      \set editing_mode=vi
+    \set editing_mode=vi
 * Added **${ex_detail}** to adjust the level of detail in exceptions (e.g. whether or not stack traces are included in the output).
 * Added **${show_exclass}** configuration variables that causes exception class names to be displayed.
 * Added **--echo** jsqsh flag and **${echo}** variable to echo the input back out to stdout. This is useful when running scripts (non-interactive mode) see both the SQL and commands executed as well as the results.
 * Added **--var** (**-v**) command line flag which can be used to set the value of a variable like so
->      jsqsh --var expand=true
+    jsqsh --var expand=true
 * Added a significant number of pre-defined JDBC drivers
 
 ## Changed Behavior ##
