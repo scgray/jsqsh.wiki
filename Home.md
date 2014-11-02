@@ -25,5 +25,5 @@ Version 2.1 was a long time in the making and is now available! This version inc
 * Fixed handling of Hive DECIMAL type
 
 # Awesome Screenshot
-![Awesome Screenshot](https://drive.google.com/file/d/0B1E4UP0JNM6GS0h4QUR0S0UxczA/view)
+![Awesome Screenshot](https://drive.google.com/file/d/0B1E4UP0JNM6GS0h4QUR0S0UxczA/view?usp=sharing)
 
