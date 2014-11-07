@@ -1,5 +1,3 @@
-# Change History #
-
 This page contains the change history of all previous releases of jsqsh.  For the latest in the current version click [[What's New?]].
 
 ## Release 2.0 ##
