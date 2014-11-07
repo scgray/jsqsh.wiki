@@ -49,6 +49,24 @@ In my particular case, I know that the DB2 JDBC driver lives in `${DB2_HOME}/sql
 
 Note that the driver status now indicates **Available**.
 
+### Other driver properties
+
+In addition to just editing the JDBC driver classpath, the JDBC driver wizard allows the editing of the following driver properties:
+
+* **Name** - Change the name of the driver.  Note that changing the name of a driver that existing connection definitions are using, will stop those connections from working.
+* **Description** - Human readable description of the driver
+* **Class** - The name of the java class that provides the JDBC driver
+* **URL** - The JDBC URL that is to be used to utilize the driver. This URL may reference a number of variables that will be automatically set when attempting to connect using the driver.  These variables are:
+  * **${server}** The name of the server the user provided at connect time
+  * **${port}** The port for the server that the user provided at connect time
+  * **${db}** The name of the database provided by the user
+  * **${SID}** The instance ID for the database (used usually by Oracle)
+  * **${domain}** The domain to use for authenticaion (used usually by SQL Server)
+  * The above variables are inherent to jsqsh.  That is, the **${server}** variable is automatically set if a server name is provided with the **-S** (or **--server**) command line argument when starting jsqsh, however each driver may also define additional variables that can be set when defining a connection with the Connection Manager Wizard.
+* **SQL Parser** - A driver may also specify the "flavor" of SQL that it understands. This information is used by jsqsh to help with tab completion and also to help it determine if, say, a semicolon is to be used to execute a statement or is just be used to terminate a line in a block of statements.  Note that this is **not** a full SQL parser, but is just a crude set of rules that it uses to help with these activites.
+* **Classpath** - This is covered in depth under [[Editing|Getting-Started#Editing]].
+* **Name normalizer** - 
+
 
 
 
