@@ -1,5 +1,4 @@
 
-
 This page covers how to get JSqsh installed on your system.
 
 ## Binary Releases
@@ -22,6 +21,10 @@ Since there are no platform specific builds, it may seem strange to have a secti
 
 If you don't see the platform you are running on listed above, does that mean jsqsh won't work? Absolutely not! It just means that certain features will be disabled.
 
+### Pre-requisites ###
+
+You don't need much, just Java 1.6 or higher installed and in your path.
+
 ### Installing .tar or .zip packages (all platforms)
 
 The .tar.gz or .zip packages are completely self contained packages. You just unpack them in the location you want to use jsqsh and start running it.  For most unix distributions you simply do:
@@ -41,8 +44,22 @@ On Windows you can unpack the package using windows explorer wherever you would 
     c:\jsqsh-2.1.0\> cd bin
     c:\jsqsh-2.1.0\bin> jsqsh
 
+### Installing Debian Package
 
+To install the Debian package of jsqsh on your system, simply run:
 
+    $ sudo dpkg --install jsqsh-<version>-noarch.deb
 
-## Building Yourself
+This will leave jsqsh installed in `/usr/bin` and immediately available by just:
 
+    $ jsqsh
+
+### Installing RPM Package
+
+To install the RPM package of jsqsh on your system, simply run:
+
+    $ sudo rpm --install jsqsh-<version>-noarch.deb
+
+This will leave jsqsh installed in `/usr/bin` and immediately available by just:
+
+    $ jsqsh
