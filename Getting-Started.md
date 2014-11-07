@@ -2,6 +2,8 @@ This page covers everything you need to get jsqsh connected to a database.
 
 The first time you start jsqsh you will be presented with the setup wizard screen.
 
+![Setup wizard](https://cloud.githubusercontent.com/assets/1461324/4961714/09dc3fac-66d2-11e4-962b-1541f2bdc20a.jpg)
+
 If you want to re-enter this wizard later, you can do so either by lanching jsqsh with:
 
     $ jsqsh --setup
@@ -16,14 +18,38 @@ The world of JDBC drivers can be a bit difficult if you aren't used to them (wel
 
 Before you can use a particular JDBC driver, you should enter the _Driver Management Wizard_ by choosing (D) on the setup wizard.  This will present you with a screen like:
 
+![Driver Setup Wizard](https://cloud.githubusercontent.com/assets/1461324/4961712/09d8275a-66d2-11e4-8d19-01941a0b36c9.jpg)
+
 If your driver is shown with an asterisk (*) next to it then the driver is available and you have nothing to do!  JSqsh locates JDBC drivers according to the following rules:
 
 1. If you have the driver in the CLASSPATH environment variable
 1. By looking in the directory `share/jsqsh` (if you are using jsqsh from a .tar.gz or .zip package) 
 1. By looking in the directory `/usr/share/jsqsh`
-1. By looking at the classpath that is associated with the JDBC driver (see [[Editing|#Editing]])
+1. By looking at the classpath that is associated with the JDBC driver (see [[Editing|Getting-Started#Editing]]).  This is the recommended way in which to make a JDBC driver available.
 
 ### Editing 
+
+The main time that you will want to edit a JDBC driver is probably to set the classpath for it (the path to the Java jar file that contains the driver), however this is also a good place to set defaults for the driver that you want to share across all connections.  To edit a given driver, enter the number that is shown next to the driver in the Driver wizard.  In this example, I will edit the **db2** driver:
+
+![Setting up the DB2 driver](https://cloud.githubusercontent.com/assets/1461324/4961711/09d413cc-66d2-11e4-91fb-831813b48bc7.jpg)
+
+You'll note under **Status** that the driver cannot be located.  To fix this, type **6** to edit the **Classpath** for the driver, which will present:
+
+![Editing DB2 classpath](https://cloud.githubusercontent.com/assets/1461324/4961710/09c5d762-66d2-11e4-966e-ddff6d7e3983.jpg)
+
+A classpath may contain a list of one or more of the following, each separated by a colon (":") character (or a semicolon if you are running on windows)
+
+* A path to a specific jar file, like `/usr/share/java/mysql-connector-java.jar`
+* A path to a directory containing one or more jar files, like: `/usr/share/java`.  All jar files contained in that directory will be automatically picked up
+* Any of these entries may refer to environment variables as well, like `${MYSQL_HOME}/java/mysql-connector-java.jar`
+
+In my particular case, I know that the DB2 JDBC driver lives in `${DB2_HOME}/sqllib/java/db2jcc4.jar`, which results in:
+
+![Working DB2 driver](https://cloud.githubusercontent.com/assets/1461324/4961713/09d9263c-66d2-11e4-93bd-3c5692f98210.jpg)
+
+Note that the driver status now indicates **Available**.
+
+
 
 
 
