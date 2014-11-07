@@ -1,14 +1,13 @@
-
 This page covers how to get JSqsh installed on your system.
 
 ## Binary Releases
 
 Each release of JSqsh has a number of pre-compiled binary packages available, that you can find by clicking [here](https://github.com/scgray/jsqsh/releases).  These binary packages are packaged as follows:
 
-* **jsqsh-<version>-bin.tar.gz** - Standalone package that can be run from the location in which it was unpacked
-* **jsqsh-<version>-zip** -  Standalone package that can be run from the location in which it was unpacked
-* **jsqsh-<version>-noarch.deb** - A Debian install package (debian, ubuntu, etc.)
-* **jsqsh-<version>-noarch.rpm** - An RPM install package (redhat, centos, etc.)
+* **jsqsh-_version_-bin.tar.gz** - Standalone package that can be run from the location in which it was unpacked
+* **jsqsh-_version_-zip** -  Standalone package that can be run from the location in which it was unpacked
+* **jsqsh-_version_-noarch.deb** - A Debian install package (debian, ubuntu, etc.)
+* **jsqsh-_version_-noarch.rpm** - An RPM install package (redhat, centos, etc.)
 
 ### Supported Platforms
 Since there are no platform specific builds, it may seem strange to have a section on supported platforms, but the truth is that jsqsh isn't 100% java.  Built into jsqsh are a few small native pieces of code (called Java Native Interface calls), that provide the support for command line editing with the arrow keys, and that provide the ability for jsqsh to send its output to other programs (called "piping" of results).  The JSqsh install package provides these features on the following platforms:
