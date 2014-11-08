@@ -49,9 +49,22 @@ In my particular case, I know that the DB2 JDBC driver lives in `${DB2_HOME}/sql
 
 Note that the driver status now indicates **Available**.
 
-### Other driver properties
+## Advanced Setup
 
-In addition to just editing the JDBC driver classpath, the JDBC driver wizard allows the editing of the following driver properties:
+This section covers advanced topics about setting up jsqsh.
+
+### Manual Setup
+
+In all of the previous sections (and even below) the setup process is shown to be using the jsqsh setup wizards, however it should be noted that all these wizards are doing is editing certain configuration files that reside in your home directory, namely:
+
+* **Driver configuration** - `$HOME/.jsqsh/drivers.xml`
+* **Connection configuration** - `$HOME/.jsqsh/connections.xml`
+
+### Advanced Driver Setup
+
+This section covers details behind either editing or creating new JDBC driver definitions.
+
+When adding or editing a JDBC driver, the following configuration options are available on the main driver editor screen:
 
 * **Name** - Change the name of the driver.  Note that changing the name of a driver that existing connection definitions are using, will stop those connections from working.
 * **Description** - Human readable description of the driver
@@ -65,7 +78,9 @@ In addition to just editing the JDBC driver classpath, the JDBC driver wizard al
   * The above variables are inherent to jsqsh.  That is, the **${server}** variable is automatically set if a server name is provided with the **-S** (or **--server**) command line argument when starting jsqsh, however each driver may also define additional variables that can be set when defining a connection with the Connection Manager Wizard.
 * **SQL Parser** - A driver may also specify the "flavor" of SQL that it understands. This information is used by jsqsh to help with tab completion and also to help it determine if, say, a semicolon is to be used to execute a statement or is just be used to terminate a line in a block of statements.  Note that this is **not** a full SQL parser, but is just a crude set of rules that it uses to help with these activites.
 * **Classpath** - This is covered in depth under [[Editing|Getting-Started#Editing]].
-* **Name normalizer** - 
+* **Name normalizer** - For jsqsh commands that look up database metadata, such as **\describe** (which describes a table), jsqsh is using a standard JDBC call to do the metadata lookup.  For some drivers, however, the name of the object must exactly match how the object is stored in the database catalogs.  For example, if the database stores the name **as MYTABLE**, you ran **\describe mytable** you would get no results.  For drivers such as these, **Name normalizer** may be used to let jsqsh know how the database platforms stores its object names, in **UPPER CASE** or **LOWER CASE**. 
+* **Schema query** - The jsqsh metadata lookup functions, such as **\show tables** will attempt to be sensitive to the schema context of the current session, so only show objects in the current schema.  JSqsh does this by asking the JDBC driver what the current schema context is, however this feature was added only in very recent versions of JDBC, so many drivers do not support this. For such drivers, a query may be provided 
+
 
 
 
