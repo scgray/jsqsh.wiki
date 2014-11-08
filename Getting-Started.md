@@ -1,4 +1,13 @@
-This page covers everything you need to get jsqsh connected to a database.  
+[[Entering setup|Getting-Started#Entering-setup]]
+| [[Driver setup|Getting-Started#Driver-setup]]
+| [[Connection setup|Getting-Started#Connection-setup]]
+| [[Connecting|Getting-Started#Connecting]]
+| [[Querying|Getting-Started#Querying]]
+| [[Advanced setup|Getting-Started#Advanced-setup]]
+
+This page covers everything you need to get jsqsh connected to a database and querying!
+
+## Entering setup
 
 The first time you start jsqsh you will be presented with the setup wizard screen.
 
@@ -27,9 +36,9 @@ If your driver is shown with an asterisk (*) next to it then the driver is avail
 1. If you have the driver in the CLASSPATH environment variable
 1. By looking in the directory `share/jsqsh` (if you are using jsqsh from a .tar.gz or .zip package) 
 1. By looking in the directory `/usr/share/jsqsh`
-1. By looking at the classpath that is associated with the JDBC driver (see [[Editing|Getting-Started#Editing]]).  This is the recommended way in which to make a JDBC driver available.
+1. By looking at the classpath that is associated with the JDBC driver (see [[Editing|Getting-Started#Editing-driver-settings]]).  This is the recommended way in which to make a JDBC driver available.
 
-### Editing 
+### Editing driver settings
 
 The main time that you will want to edit a JDBC driver is probably to set the classpath for it (the path to the Java jar file that contains the driver), however this is also a good place to set defaults for the driver that you want to share across all connections.  To edit a given driver, enter the number that is shown next to the driver in the Driver wizard.  In this example, I will edit the **db2** driver:
 
@@ -131,7 +140,7 @@ When adding or editing a JDBC driver, the following configuration options are av
   * **${domain}** The domain to use for authenticaion (used usually by SQL Server)
   * The above variables are inherent to jsqsh.  That is, the **${server}** variable is automatically set if a server name is provided with the **-S** (or **--server**) command line argument when starting jsqsh, however each driver may also define additional variables that can be set when defining a connection with the Connection Manager Wizard.
 * **SQL Parser** - A driver may also specify the "flavor" of SQL that it understands. This information is used by jsqsh to help with tab completion and also to help it determine if, say, a semicolon is to be used to execute a statement or is just be used to terminate a line in a block of statements.  Note that this is **not** a full SQL parser, but is just a crude set of rules that it uses to help with these activites.
-* **Classpath** - This is covered in depth under [[Editing|Getting-Started#Editing]].
+* **Classpath** - This is covered in depth under [[Editing|Getting-Started#Editing-driver-settings]].
 * **Name normalizer** - For jsqsh commands that look up database metadata, such as **\describe** (which describes a table), jsqsh is using a standard JDBC call to do the metadata lookup.  For some drivers, however, the name of the object must exactly match how the object is stored in the database catalogs.  For example, if the database stores the name **as MYTABLE**, you ran **\describe mytable** you would get no results.  For drivers such as these, **Name normalizer** may be used to let jsqsh know how the database platforms stores its object names, in **UPPER CASE** or **LOWER CASE**. 
 * **Schema query** - The jsqsh metadata lookup functions, such as **\show tables** will attempt to be sensitive to the schema context of the current session, so only show objects in the current schema.  JSqsh does this by asking the JDBC driver what the current schema context is, however this feature was added only in very recent versions of JDBC, so many drivers do not support this. For such drivers, a query may be provided 
 
