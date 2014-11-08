@@ -12,6 +12,8 @@ or at the jsqsh prompt by doing:
 
     1> \setup
 
+To work with jsqsh, there are two basic steps you need to do first, go into the [[Driver setup|Getting-Started#Driver-setup]] to ensure that the JDBC driver that you want to use is defined and can be loaded, then enter [[Connection setup|Getting-Started#Connection-setup]] to define a connection using the driver.
+
 ## Driver setup
 
 The world of JDBC drivers can be a bit difficult if you aren't used to them (well, and frankly, sometimes even if you are).  To assist with this jsqsh has a built-in database of JDBC drivers for a variety of different database vendors, and tries to make the configuration as easy as possible.
@@ -48,6 +50,56 @@ In my particular case, I know that the DB2 JDBC driver lives in `${DB2_HOME}/sql
 ![Working DB2 driver](https://cloud.githubusercontent.com/assets/1461324/4961713/09d9263c-66d2-11e4-93bd-3c5692f98210.jpg)
 
 Note that the driver status now indicates **Available**.
+
+## Connection setup
+
+The Connection Setup Wizard is used to define a connection to a data source using a particular JDBC driver. 
+
+The first time you enter the connection setup wizard, it will appear like so, because you have no connections defined yet:
+
+![Connection Setup Wizard](https://cloud.githubusercontent.com/assets/1461324/4964778/60214600-673b-11e4-9c95-b3bfe444ca43.jpg)
+
+Here, choose which JDBC driver you wish to use. If your chosen driver does not have an asterisk next to it or does not appear in this list, then go back to the [[Driver setup|Getting-Started#Driver-setup]] wizard.
+
+For this example, I am going to define a connection to my DB2 instance by choosing driver #2 (the "db2") driver, which then takes me to this screen:
+
+![DB2 Connection Setup](https://cloud.githubusercontent.com/assets/1461324/4964779/636f9ff0-673b-11e4-9972-660e10ac370e.jpg)
+
+The **Connection URL Variables** section lists variables that are defined in the JDBC URL, along with the following settings:
+
+* **user** - This is the default username to use to connect to the data source. JSqsh will default this to your username.  If you leave this field blank, then jsqsh will prompt you each time you connect for the username.
+* **password** - This is the password to use to connect to the data source. This password is encrypted in the jsqsh connection configuration file `$HOME/.jsqsh/connections.xml`, however it is generally safest to leave this field blank which will cause jsqsh to prompt you for the password to connect.
+* **Authoconnect** - If set to `true` jsqsh will automatically connect using this connection when launched (unless the name of another connection has been explicitly provided).  Only one connection may have **Autoconnect** enabled, turning it on for one connection will turn it off on any other connection that previously had it enabled.
+
+The **JDBC Driver Properties** section allows you to manage JDBC connection properties. Almost all JDBC drivers have a large number of configuration properties, that control anything from security settings to language and locale information.  This section allows you to set default values for these properties for your driver.   Note that when adding a new property (the "P" option, above), jsqsh will ask the JDBC driver for a list of properties that are available, but not all drivers publish any or all of their configuration properties, so you may need to find a reference guide for your JDBC driver to know what properties can be set.
+
+Upon choosing **(S)ave** the wizard will prompt you to name the connection.  After filling everything in and choosing the name "db2", you are presented with the following:
+
+![Defined DB2 Connection](https://cloud.githubusercontent.com/assets/1461324/4964780/6d71a548-673b-11e4-824a-a03e0f270f67.jpg)
+
+Once your connection has been defined, you can choose **(Q)uit** to go back to the jsqsh prompt.
+
+## Connecting
+
+Let's say that you defined a new connection called **mydb** using the directions above, you can use your connection when starting jsqsh with:
+
+   $ jsqsh mydb
+   JSqsh Release 2.1.0
+   Type \help for available help topics. Using JLine.
+   [localhost][gray] 1>
+
+or if you are already at the jsqsh prompt, you can do:
+
+   1> \connect mydb
+   [localhost][gray] 1>
+
+to quit out of jsqsh just do:
+
+   1> quit
+
+## Running queries
+
+
 
 ## Advanced Setup
 
