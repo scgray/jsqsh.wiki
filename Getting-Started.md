@@ -85,7 +85,7 @@ When adding or editing a JDBC driver, the following configuration options are av
 
 The **URL Variable Defaults** section lists variables that are referenced in the **URL** of the JDBC driver and allows you to specify defaults that will be used if the user doesn't specify any.
 
-### Advanced JDBC URL magic
+### JDBC URL magic
 
 A typical JDBC URL is defined in a JDBC driver referring to a number of variables that will be replaced at connect time based upon the connection definition that you have defined, for example:
 
@@ -93,11 +93,26 @@ A typical JDBC URL is defined in a JDBC driver referring to a number of variable
 
 will replace the server, port, and db variables with the values provided by the connection.  However, sometimes, you may want to define a URL with properties that the user may not necessarily supply.  For example, maybe you want to allow for a database to be provided, but only optionally, and if the user doesn't provide it, you want them to connect to the default database.
 
-To allow for this, jsqsh does the variable processing on a JDBC URL using a tool called 
+To allow for this, jsqsh does the variable processing on a JDBC URL using a tool called [Velocity](http://velocity.apache.org/engine/devel/user-guide.html).  Velocity doesn't just do simple variable expansion but is a full "macro" language, meaning that it allows for conditional expressions and a whole variety of other features.  Thus, using the velocity ["if"](http://velocity.apache.org/engine/devel/user-guide.html#Conditionals) syntax, you can default URL's with components that only exist if the user provided a value, such as:
 
+    jdbc:sybase:Tds:${server}:${port}#if($db)/${db}#end
 
+In this case, if the user provided a database, the URL would appear as:
 
+    jdbc:sybase:Tds:myhost.mydomain.com:4100/mydb
 
+however, if they did not provide a database, it would be:
 
+    jdbc:sybase:Tds:myhost.mydomain.com:4100
 
+### Driver advanced options
 
+The JDBC driver Advanced Options screen:
+
+![JDBC Driver Advanced Options](https://cloud.githubusercontent.com/assets/1461324/4964634/98303e36-6734-11e4-89a9-1378376f102e.jpg)
+
+Allows you to set a number of additional JDBC driver settings:
+
+* **Session variables to set upon connect** - This section allows you to set jsqsh variables within the session once a connection has been established.  The typical use case for this session is to set one of jsqsh's special configuration variables (run `\help vars` for a list).  For example, if you wanted to ensure that the database connection was always created with autocommit turned off, you could set the **autocommit** variable to false for the driver.
+
+* **JDBC driver connection properties** - This section allows you to set driver configuration properties. Almost all JDBC drivers have a large number of configuration properties, that control anything from security settings to language and locale information.  This section allows you to set default values for these properties for your driver.   Note that when adding a new property (the "P" option, above), jsqsh will ask the JDBC driver for a list of properties that are available, but not all drivers publish any or all of their configuration properties, so you may need to find a reference guide for your JDBC driver to know what properties can be set.
