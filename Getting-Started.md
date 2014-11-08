@@ -66,6 +66,8 @@ This section covers details behind either editing or creating new JDBC driver de
 
 When adding or editing a JDBC driver, the following configuration options are available on the main driver editor screen:
 
+![Driver Configuration Options](https://cloud.githubusercontent.com/assets/1461324/4961711/09d413cc-66d2-11e4-91fb-831813b48bc7.jpg)
+
 * **Name** - Change the name of the driver.  Note that changing the name of a driver that existing connection definitions are using, will stop those connections from working.
 * **Description** - Human readable description of the driver
 * **Class** - The name of the java class that provides the JDBC driver
@@ -80,6 +82,19 @@ When adding or editing a JDBC driver, the following configuration options are av
 * **Classpath** - This is covered in depth under [[Editing|Getting-Started#Editing]].
 * **Name normalizer** - For jsqsh commands that look up database metadata, such as **\describe** (which describes a table), jsqsh is using a standard JDBC call to do the metadata lookup.  For some drivers, however, the name of the object must exactly match how the object is stored in the database catalogs.  For example, if the database stores the name **as MYTABLE**, you ran **\describe mytable** you would get no results.  For drivers such as these, **Name normalizer** may be used to let jsqsh know how the database platforms stores its object names, in **UPPER CASE** or **LOWER CASE**. 
 * **Schema query** - The jsqsh metadata lookup functions, such as **\show tables** will attempt to be sensitive to the schema context of the current session, so only show objects in the current schema.  JSqsh does this by asking the JDBC driver what the current schema context is, however this feature was added only in very recent versions of JDBC, so many drivers do not support this. For such drivers, a query may be provided 
+
+The **URL Variable Defaults** section lists variables that are referenced in the **URL** of the JDBC driver and allows you to specify defaults that will be used if the user doesn't specify any.
+
+### Advanced JDBC URL magic
+
+A typical JDBC URL is defined in a JDBC driver referring to a number of variables that will be replaced at connect time based upon the connection definition that you have defined, for example:
+
+    jdbc:db2://${server}:${port}/${db}
+
+will replace the server, port, and db variables with the values provided by the connection.  However, sometimes, you may want to define a URL with properties that the user may not necessarily supply.  For example, maybe you want to allow for a database to be provided, but only optionally, and if the user doesn't provide it, you want them to connect to the default database.
+
+To allow for this, jsqsh does the variable processing on a JDBC URL using a tool called 
+
 
 
 
