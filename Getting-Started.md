@@ -83,19 +83,19 @@ Once your connection has been defined, you can choose **(Q)uit** to go back to t
 
 Let's say that you defined a new connection called **mydb** using the directions above, you can use your connection when starting jsqsh with:
 
-   $ jsqsh mydb
-   JSqsh Release 2.1.0
-   Type \help for available help topics. Using JLine.
-   [localhost][gray] 1>
+    $ jsqsh mydb
+    JSqsh Release 2.1.0
+    Type \help for available help topics. Using JLine.
+    [localhost][gray] 1>
 
 or if you are already at the jsqsh prompt, you can do:
 
-   1> \connect mydb
-   [localhost][gray] 1>
+    1> \connect mydb
+    [localhost][gray] 1>
 
 to quit out of jsqsh just do:
 
-   1> quit
+    1> quit
 
 ## Running queries
 
