@@ -2,7 +2,7 @@
 | [[Driver setup|Getting-Started#driver-setup]]
 | [[Connection setup|Getting-Started#connection-setup]]
 | [[Connecting|Getting-Started#connecting]]
-| [[Querying|Getting-Started#querying]]
+| [[Querying|Getting-Started#querying-and-commands]]
 | [[Advanced setup|Getting-Started#advanced-setup]]
 
 This page covers everything you need to get jsqsh connected to a database and querying!
@@ -21,7 +21,7 @@ or at the jsqsh prompt by doing:
 
     1> \setup
 
-To work with jsqsh, there are two basic steps you need to do first, go into the [[Driver setup|Getting-Started#Driver-setup]] to ensure that the JDBC driver that you want to use is defined and can be loaded, then enter [[Connection setup|Getting-Started#Connection-setup]] to define a connection using the driver.
+To work with jsqsh, there are two basic steps you need to do first, go into the [[Driver setup|Getting-Started#driver-setup]] to ensure that the JDBC driver that you want to use is defined and can be loaded, then enter [[Connection setup|Getting-Started#connection-setup]] to define a connection using the driver.
 
 ## Driver setup
 
@@ -36,7 +36,7 @@ If your driver is shown with an asterisk (*) next to it then the driver is avail
 1. If you have the driver in the CLASSPATH environment variable
 1. By looking in the directory `share/jsqsh` (if you are using jsqsh from a .tar.gz or .zip package) 
 1. By looking in the directory `/usr/share/jsqsh`
-1. By looking at the classpath that is associated with the JDBC driver (see [[Editing|Getting-Started#Editing-driver-settings]]).  This is the recommended way in which to make a JDBC driver available.
+1. By looking at the classpath that is associated with the JDBC driver (see [[Editing|Getting-Started#editing-driver-settings]]).  This is the recommended way in which to make a JDBC driver available.
 
 ### Editing driver settings
 
@@ -68,7 +68,7 @@ The first time you enter the connection setup wizard, it will appear like so, be
 
 ![Connection Setup Wizard](https://cloud.githubusercontent.com/assets/1461324/4964778/60214600-673b-11e4-9c95-b3bfe444ca43.jpg)
 
-Here, choose which JDBC driver you wish to use. If your chosen driver does not have an asterisk next to it or does not appear in this list, then go back to the [[Driver setup|Getting-Started#Driver-setup]] wizard.
+Here, choose which JDBC driver you wish to use. If your chosen driver does not have an asterisk next to it or does not appear in this list, then go back to the [[Driver setup|Getting-Started#driver-setup]] wizard.
 
 For this example, I am going to define a connection to my DB2 instance by choosing driver #2 (the "db2") driver, which then takes me to this screen:
 
@@ -78,7 +78,7 @@ The **Connection URL Variables** section lists variables that are defined in the
 
 * **user** - This is the default username to use to connect to the data source. JSqsh will default this to your username.  If you leave this field blank, then jsqsh will prompt you each time you connect for the username.
 * **password** - This is the password to use to connect to the data source. This password is encrypted in the jsqsh connection configuration file `$HOME/.jsqsh/connections.xml`, however it is generally safest to leave this field blank which will cause jsqsh to prompt you for the password to connect.
-* **Authoconnect** - If set to `true` jsqsh will automatically connect using this connection when launched (unless the name of another connection has been explicitly provided).  Only one connection may have **Autoconnect** enabled, turning it on for one connection will turn it off on any other connection that previously had it enabled.
+* **Autoconnect** - If set to `true` jsqsh will automatically connect using this connection when launched (unless the name of another connection has been explicitly provided).  Only one connection may have **Autoconnect** enabled, turning it on for one connection will turn it off on any other connection that previously had it enabled.
 
 The **JDBC Driver Properties** section allows you to manage JDBC connection properties. Almost all JDBC drivers have a large number of configuration properties, that control anything from security settings to language and locale information.  This section allows you to set default values for these properties for your driver.   Note that when adding a new property (the "P" option, above), jsqsh will ask the JDBC driver for a list of properties that are available, but not all drivers publish any or all of their configuration properties, so you may need to find a reference guide for your JDBC driver to know what properties can be set.
 
@@ -106,7 +106,72 @@ to quit out of jsqsh just do:
 
     1> quit
 
-## Running queries
+## Querying and commands
+
+Running a query in jsqsh is easy, there are two different wants to do it, using the statement terminator at the end of a line, or using the "go" command.
+
+### The statement terminator
+
+Every time you hit enter, jsqsh checks the line that you just typed to see if it ends with the statement terminator character, which is a semicolon (";") by default, if it is then it assumes you want to execute the current statement:
+
+    [localhost][gray] 1> select 'hello world' from sysibm.dual;
+    +-------------+
+    | 1           |
+    +-------------+
+    | hello world |
+    +-------------+
+    1 row in results(first row: 0.4s; total: 0.4s)
+
+JSqsh also takes care to avoid trying to execute the statement you are typing if the terminator character occurrs within a quoted string or within a comment:
+
+    [localhost][gray] 1> -- This line will not execute;
+    [localhost][gray] 2> select 'This line will not execute;
+    [localhost][gray] 3>   either' from sysibm.dual;
+    +-----------------------------+
+    | 1                           |
+    +-----------------------------+
+    | This line will not execute; |
+    |   either                    |
+    +-----------------------------+
+    1 row in results(first row: 0.0s; total: 0.0s)
+
+In addition, for the case of a semicolon terminator, jsqsh even contains some logic to attempt to determine of a semicolon contained at the end of a line is part of the SQL itself, or is to be used to execute the current statement.  For example, in SQL PL blocks, a semicolon can be used to indicate the end of a statement, but not the end of the SQL itself. In this case, jsqsh will attempt to be "smart" and figure out where the real end of the statement is:
+
+    [localhost][gray] 1> CREATE PROCEDURE P1 (IN V1 INT, OUT V2 INT)
+    [localhost][gray] 2>   LANGUAGE SQL 
+    [localhost][gray] 3>   BEGIN 
+    [localhost][gray] 4>      -- Note the trailing semicolon. This will not cause jsqsh to execute
+    [localhost][gray] 5>      SET V2 = V1 * 2;
+    [localhost][gray] 6>      -- But the one after the END will
+    [localhost][gray] 7>   END;
+    0 rows affected (total: 0.3s)
+
+**IMPORTANT NOTE**: This SQL parsing logic is crude, and it can often get things wrong, which can be seen if jsqsh attempts to execute a block before you are done typing it in, or it ignores the semicolon that you intended to actually run the procedure.  There are two ways you can deal with this problem.
+
+The first way is to change the statement terminator using the `\set` command:
+
+    [localhost][gray] 1> \set terminator=@
+    [localhost][gray] 1> select 'hello world' from sysibm.dual@
+    +-------------+
+    | 1           |
+    +-------------+
+    | hello world |
+    +-------------+
+    1 row in results(first row: 0.0s; total: 0.0s)
+
+And the other is to use the "go" command to run the query:
+
+    [localhost][gray] 1> select 'hello world' from sysibm.dual
+    [localhost][gray] 1> go
+    +-------------+
+    | 1           |
+    +-------------+
+    | hello world |
+    +-------------+
+    1 row in results(first row: 0.0s; total: 0.0s)
+
+There is more information on commands in the next section.
+
 
 
 
