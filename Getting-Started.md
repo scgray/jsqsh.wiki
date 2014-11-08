@@ -1,9 +1,9 @@
-[[Entering setup|Getting-Started#Entering-setup]]
-| [[Driver setup|Getting-Started#Driver-setup]]
-| [[Connection setup|Getting-Started#Connection-setup]]
-| [[Connecting|Getting-Started#Connecting]]
-| [[Querying|Getting-Started#Querying]]
-| [[Advanced setup|Getting-Started#Advanced-setup]]
+[[Entering setup|Getting-Started#entering-setup]]
+| [[Driver setup|Getting-Started#driver-setup]]
+| [[Connection setup|Getting-Started#connection-setup]]
+| [[Connecting|Getting-Started#connecting]]
+| [[Querying|Getting-Started#querying]]
+| [[Advanced setup|Getting-Started#advanced-setup]]
 
 This page covers everything you need to get jsqsh connected to a database and querying!
 
