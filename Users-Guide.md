@@ -2,7 +2,7 @@ This page is intended to cover the basic-day-to-day usage of JSqsh.  It assumes 
 
 ## Commands
 
-When you start up jsqsh it will drop you straight into it's prompt (well, the first time, it will enter a setup wizard and _then_ drop you into a prompt):
+When you start up jsqsh it will drop you straight into its prompt (well, the first time, it will enter a setup wizard and _then_ drop you into a prompt):
 
     JSqsh Release 2.1.0, Copyright (C) 2007-2014, Scott C. Gray
     Type \help for available help topics. Using JLine.
@@ -80,14 +80,29 @@ will pop up a window containing the output:
 
 ### Redirection and pipes
 
+The "sh" in jsqsh is short for shell.  This is because jsqsh likes to pretend that it is like a unix shell, supporting the two big features that all good shells provide: the ability to redirect the output of a command to a file, or to pipe the output of a command to another program.
 
+For example, if you want to run a query and send its output to a file, rather than to your screen, you can do:
 
+    1> select * from sysibm.systables
+    2> go -m csv > systables.csv
 
+The "go" command will execute the select select, the `-m csv` option to "go" will cause the output to be rendered in comma separated value format, and the `> systables.csv` will send all output to a file called **systables.csv**.
 
+As with a unix shell, all programs send most of their output to stdout ("standard output", the "normal" place to send output), and errors go to stderr (the "error output"), so if you did the above but, say, your SQL contained syntax errors you'd see:
 
+    [localhost][gray] 1> select select * from sysibm.systables
+    [localhost][gray] 2> go -m csv > systables.csv
+    SQL Exception(s) Encountered: 
+    [State: 42601][Code: -104]: An unexpected token "." was found following "select * from sysibm".  Expected tokens may include:  "FROM".. SQLCODE=-104, SQLSTATE=42601, DRIVER=3.67.33
+    [State: 56098][Code: -727]: An error occurred during implicit system action type "2". Information returned for the error includes SQLCODE "-104", SQLSTATE "42601" and message tokens ".|select * from sysibm|FROM".. SQLCODE=-727, SQLSTATE=56098, DRIVER=3.67.33
 
+You'll note that even though the output of the command was redirected to a file, the errors were still sent to the screen.  This is because only the stdout was redirected to the file.  If you wanted to capture both the output _and_ the errors to the same file, you'd do the same thing you'd do in a unix shell and use "2>&1" (which means: send stderr to stdout), like so:
 
+    [localhost][gray] 1> select select * from sysibm.systables
+    [localhost][gray] 2> go -m csv > systables.csv 2>&1
 
+For detailed help on how such redirection works, run `\help redirection`.
 
 ## The SQL Buffer
 
