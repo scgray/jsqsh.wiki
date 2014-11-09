@@ -37,7 +37,7 @@ the "go" will not run because you are inside of a comment.
 
 ### Editing the SQL Buffer
 
-While jsqsh supports command line editing (using the arrow keys to move around the current line or to recall previous lines, sometimes you want to edit the entire query that you are in the middle of entering.  For this you can use the jsqsh **\buf-edit** command to pull up the current buffer in an external editor:
+While jsqsh supports command line editing (using the arrow keys to move around the current line or to recall previous lines), sometimes you want to edit the entire query that you are in the middle of entering.  For this you can use the jsqsh **\buf-edit** command to pull up the current buffer in an external editor:
 
     1> CREATE PROCEDURE P1 (IN V1 INT, OUT V2 INT)
     2>   LANGUAGE SQL
@@ -70,6 +70,51 @@ Because **\buf-edit** it is a bit of a handful to type, jsqsh comes in with two 
 
 note that whether or not you use **vi** or **emacs** you are really calling **\buf-edit** and it is going through the steps described above to figure out which editor to launch!
 
+### Buffer history
+
+Every time a statement is executed via the **go** command or via the statement terminator, jsqsh saves that statement away, remembering the last 50 statements executes (by default).  You can view these previously executed statements using the **\history** command:
+
+    1> \history
+    (1) { call test_inout(?='scott is here') }
+    (2) { call test_inout(?='scott') }
+    (3) drop procedure test_inout
+    (4) create procedure test_mixed (IN i1 INT, OUT i2 DOUBLE, INOUT i3 varchar(30))
+          result sets 1
+          language sql
+        begin
+          declare c1 cursor with return to client 
+            for select 'result set', i1, i3 from sysibm.dual; 
+    
+          set i2 = 34.2;
+          set i3 = 'fred was here';
+          open c1;
+        ...
+    (5) { call test_mixed (5, ?, ?='blah') }
+
+Note that for very long statements, like statement **(4)**, above, jsqsh will only show the first 10 lines in order to keep the output of getting huge.
+
+At any point, you can recall a previously executed statement into the current SQL buffer, using jsqsh's history recall syntax.  For example, to retrieve statement #4 above, you can enter **!4**, like so:
+
+    1> !4
+    1> create procedure test_mixed (IN i1 INT, OUT i2 DOUBLE, INOUT i3 varchar(30))
+    2>   result sets 1
+    3>   language sql
+    4> begin
+    5>   declare c1 cursor with return to client 
+    6>     for select 'result set', i1, i3 from sysibm.dual; 
+    7> 
+    8>   set i2 = 34.2;
+    9>   set i3 = 'fred was here';
+    10>   open c1;
+    11> end
+    12> 
+
+JSqsh's history syntax recall syntax is:
+
+* **!_N_**: Recalls statement #**N** as listed in the output of the `\history` command
+* **!-_N_**: Recalls the **N**'th previously executed buffer
+* **!..**: Recalls the previously executed buffer. Additional dots may be provided to go further back
+* **!.**: Refers to the current SQL buffer (examples of where this is useful below)
 
 
 
