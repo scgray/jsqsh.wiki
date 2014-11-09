@@ -39,7 +39,46 @@ To see a list of commands supported by jsqsh, use `\help commands`:
     | \buf-load    | Loads an external file into a SQL buffer                             |
     ...
 
+And, each command has detailed built-in help as well:
 
+    1> \help \set
+    SYNOPSIS
+       \set [[-x] [-l] name=value]
+                  
+    DESCRIPTION
+       Sets a variable or displays all variables.
+               
+    OPTIONS:
+       If arguments are provided to \set, then the value of 
+       all variables is displayed.
+              
+       -x, --export Will cause the variable to be exported to the environment
+                    of any processes that are spawned by jsqsh during its
+                    execution.
+       -l, --local  Sets the value of the variable local to the current session
+                    only. No other sessions will see it and it will mask 
+                    similarly named variables in other session.
+ 
+### Command options
+
+All jsqsh commands take one or more command line options. Besides using `\help <command>` to see the detailed help for a given command, you can see the options a given command accepts by passing the **-h** or **--help** option to the command:
+
+    1> \set --help
+    Use: \set [-x] [-l] [var=value]
+       -x, --export               Export the variable
+       -g, --gui                  Send all command output to a graphical window
+       -h, --help                 Display help for command line usage
+       -l, --local                Define the variable locally to this session
+
+All command options take either a short form (e.g. **-l**) or a long form (e.g. **--local**).  In addition all commands take a **--gui** (or **-g**) option, that causes a window to pop up, displaying the output of the command in a separate graphical window instead of in the current terminal window.   This is useful if you want to retain the output of one command while you are working, for example to keep a list of jsqsh commands handy, you can do:
+
+    1> \help --gui commands
+
+will pop up a window containing the output:
+
+![help --gui commands ](https://cloud.githubusercontent.com/assets/1461324/4969375/6d25bb82-685e-11e4-99dd-e61c3e405d21.jpg)
+
+### Redirection and pipes
 
 
 
