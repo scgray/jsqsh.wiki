@@ -1,5 +1,6 @@
 [[Editing|Features#line-and-query-editing]]
 | [[Commands|Features#commands]]
+| [[Redirection|Features#redirection-and-pipes]]
 | [[Variables|Features#variables]]
 | [[Display styles|Features#display-styles]]
 | [[DDL generation|Features#ddl-generation]]
@@ -45,17 +46,7 @@ Alternatively you can combine both steps in a single command:
     1> vi !7
     ...edit in vi editor...
 
-## Redirection and pipes
 
-How many times have you watched a result set disappear from your screen because you didn't parse the screen fast enough or ran out of history in your terminal? Well, no more. Now, any command available in sqsh may be redirected to/from a file or pipelined to another process. For example:
-
-    1> SELECT * FROM sysobjects
-    2> go | grep test | more
-
-You may also redirect output to files using standard shell redirection nomenclature:
-
-    1> SELECT * FROM sysobjects
-    2> go > sysobjects.dat 2>&1
 
 # Commands
 
@@ -139,6 +130,18 @@ Aliases are a way of creating alternative names for existing jsqsh commands. Ali
        piece of text that, when encountered in a user's input, is replaced with
        another piece of text. 
     ...
+
+# Redirection and pipes
+
+How many times have you watched a result set disappear from your screen because you didn't parse the screen fast enough or ran out of history in your terminal? Well, no more. Now, any command available in sqsh may be redirected to/from a file or pipelined to another process. For example:
+
+    1> SELECT * FROM sysobjects
+    2> go | grep test | more
+
+You may also redirect output to files using standard shell redirection nomenclature:
+
+    1> SELECT * FROM sysobjects
+    2> go > sysobjects.dat 2>&1
 
 # Variables
 
