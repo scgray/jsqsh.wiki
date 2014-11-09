@@ -2,7 +2,7 @@
 | [[Driver setup|Getting-Started#driver-setup]]
 | [[Connection setup|Getting-Started#connection-setup]]
 | [[Connecting|Getting-Started#connecting]]
-| [[Querying|Getting-Started#querying-and-commands]]
+| [[Querying|Getting-Started#querying]]
 | [[Advanced setup|Getting-Started#advanced-setup]]
 
 This page covers everything you need to get jsqsh connected to a database and querying!
@@ -106,7 +106,7 @@ to quit out of jsqsh just do:
 
     1> quit
 
-## Querying and commands
+## Querying
 
 Running a query in jsqsh is easy, there are two different wants to do it, using the statement terminator at the end of a line, or using the "go" command.
 
@@ -148,7 +148,7 @@ In addition, for the case of a semicolon terminator, jsqsh even contains some lo
 
 **IMPORTANT NOTE**: This SQL parsing logic is crude, and it can often get things wrong, which can be seen if jsqsh attempts to execute a block before you are done typing it in, or it ignores the semicolon that you intended to actually run the procedure.  There are two ways you can deal with this problem.
 
-The first way is to change the statement terminator using the `\set` command:
+To avoid the ambiguity of the semicolon as a command terminator, jsqsh allows the terminator character to be changed via the `\set` command:
 
     [localhost][gray] 1> \set terminator=@
     [localhost][gray] 1> select 'hello world' from sysibm.dual@
@@ -159,7 +159,9 @@ The first way is to change the statement terminator using the `\set` command:
     +-------------+
     1 row in results(first row: 0.0s; total: 0.0s)
 
-And the other is to use the "go" command to run the query:
+### The "go" command
+
+The statement terminator is really just a shortcut mechanism for executing a command in jsqsh called "go".
 
     [localhost][gray] 1> select 'hello world' from sysibm.dual
     [localhost][gray] 1> go
@@ -170,10 +172,19 @@ And the other is to use the "go" command to run the query:
     +-------------+
     1 row in results(first row: 0.0s; total: 0.0s)
 
-There is more information on commands in the next section.
+The advantage of using the **go** command over the statement terminator is that go does not suffer from the ambiguity problem that the statement terminator does, and go provides a number of additional objects that allows you to control many aspects of how the statement is executed.  For example, if you want to change the display style:
 
+    [localhost][gray] 1> select 'hello world' from sysibm.dual
+    [localhost][gray] 2> go -m isql
+     1          
+     -----------
+     hello world
 
+    1 row in results(first row: 0.0s; total: 0.0s)
 
+For more details on the options that can be provided to the **go** command, run:
+
+    [localhost][gray] 1> \help go
 
 ## Advanced Setup
 
