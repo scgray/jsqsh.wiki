@@ -1,5 +1,55 @@
 This page is intended to cover the basic-day-to-day usage of JSqsh.  It assumes that you have already performed the steps covered in [[Getting Started|Getting-started]].
 
+## Commands
+
+When you start up jsqsh it will drop you straight into it's prompt (well, the first time, it will enter a setup wizard and _then_ drop you into a prompt):
+
+    JSqsh Release 2.1.0, Copyright (C) 2007-2014, Scott C. Gray
+    Type \help for available help topics. Using JLine.
+    1> 
+
+each time you type something into the prompt, jsqsh looks at the line you just entered and does the following:
+
+* It looks at the first word you entered on the line to see if it is a command that it recognizes, if it is then it executes the command
+* It looks at the end of the line you just entered to see if it ends with the statement terminator (a semicolon by default), if it is and if you are connected to a database, then the statement is executed (this behavior is covered in detail [[here|Getting-started#the-statement-terminator]]). 
+* If neither of the above is true, then jsqsh assumes that you are in the middle of typing a statement that will eventually be sent to the database server and sticks the line you just entered into its current SQL Buffer (this is covered in the next section, [[The SQL Buffer|Users-Guide#the-sql-buffer]]).
+
+An interesting thing to note is that _jsqsh doesn't understand SQL at all_! In fact, frankly, it doesn't even know or care if the thing you are connected to speaks SQL or some other language.  As a result, jsqsh tries to take care that most of its commands start with a leading backslash (\\) to try to make sure that it doesn't try to interpret something that you intended to send to the database.  
+
+For example, jsqsh has a command called `\set` used to set a jsqsh configuration variable (see [[Variables|Users-Guide#variables]], below), like so:
+
+    1> \set prompt='hi $lineno> '
+    hi 1> 
+
+many database SQL dialects have a statement called SET, so it would have been a problem if jsqsh had a command with the same name.
+
+### Getting command help
+
+To see a list of commands supported by jsqsh, use `\help commands`:
+
+    1> \help commands
+    Available commands. Use "\help <command>" to display detailed help for a given command
+    +--------------+----------------------------------------------------------------------+
+    | Command      | Description                                                          |
+    +--------------+----------------------------------------------------------------------+
+    | \alias       | Creates an alias                                                     |
+    | \buf-append  | Appends the contents of one SQL buffer into another                  |
+    | \buf-copy    | Copies the contents of one SQL buffer into another                   |
+    | \buf-edit    | Edits a SQL buffer                                                   |
+    | \buf-load    | Loads an external file into a SQL buffer                             |
+    ...
+
+
+
+
+
+
+
+
+
+
+
+
 ## The SQL Buffer
 
 As you type text at the prompt of jsqsh, each line you type is accumulated into a _SQL buffer_ (strictly speaking JSqsh has no idea that you are even typing SQL) until one of the following conditions occurs:
@@ -116,13 +166,11 @@ JSqsh's history syntax recall syntax is:
 * **!..**: Recalls the previously executed buffer. Additional dots may be provided to go further back
 * **!.**: Refers to the current SQL buffer (examples of where this is useful below)
 
+## Variables
 
 
 
 
-
-
-## Commands
 
 ## The .sqshrc file
 
