@@ -78,6 +78,40 @@ will pop up a window containing the output:
 
 ![help --gui commands ](https://cloud.githubusercontent.com/assets/1461324/4969375/6d25bb82-685e-11e4-99dd-e61c3e405d21.jpg)
 
+### Command aliases
+
+Sometimes the command names in jsqsh can be rather verbose (like `\buf-edit`) or typing the backslash character can be anger some people.  To alleviate the such anxieties, jsqsh allows an alias to be established for a given command.  For example:
+
+    1> alias sayonara=\quit
+
+establishes an alias for the `\quit` command called "sayonara". So, now to quit out of jsqsh, you can do:
+
+    1> sayonara
+    shell $
+
+An alias can also include command line options for the original command, so if you wanted to have a simple way to run a query but display the output in CSV format, you could do something like:
+
+     1> alias cgo='\go -m csv'
+
+JSqsh comes pre-wired with a number of convenience aliases:
+
+    1> \alias
+    +-------+---------+------------+
+    | Alias | Global? | Text       |
+    +-------+---------+------------+
+    | :e    | N       | \eval      |
+    | :r    | N       | \buf-load  |
+    | \dbs  | N       | \databases |
+    | \edit | N       | \buf-edit  |
+    | \s    | N       | \session   |
+    | emacs | N       | \buf-edit  |
+    | go    | N       | \go        |
+    | quit  | N       | \quit      |
+    | vi    | N       | \buf-edit  |
+    +-------+---------+------------+
+
+Alias definitions are not remembered after you query out of jsqsh, so you typically would add them to your [[sqshrc file|Users-Guide#the-sqshrc-file]].
+
 ### Redirection
 
 The "sh" in jsqsh is short for shell.  This is because jsqsh likes to pretend that it is like a unix shell, supporting the two big features that all good shells provide: the ability to redirect the output of a command to a file, or to pipe the output of a command to another program.
@@ -265,7 +299,7 @@ As usual, use `\help <command>` to get detailed help and examples on these comma
 
 
 
-## The .sqshrc file
+## The sqshrc file
 
 
 
