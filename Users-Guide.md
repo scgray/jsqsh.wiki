@@ -82,7 +82,7 @@ will pop up a window containing the output:
 
 Sometimes the command names in jsqsh can be rather verbose (like `\buf-edit`) or typing the backslash character can be anger some people.  To alleviate the such anxieties, jsqsh allows an alias to be established for a given command.  For example:
 
-    1> alias sayonara=\quit
+    1> \alias sayonara=\quit
 
 establishes an alias for the `\quit` command called "sayonara". So, now to quit out of jsqsh, you can do:
 
@@ -91,7 +91,10 @@ establishes an alias for the `\quit` command called "sayonara". So, now to quit 
 
 An alias can also include command line options for the original command, so if you wanted to have a simple way to run a query but display the output in CSV format, you could do something like:
 
-     1> alias cgo='\go -m csv'
+     1> \alias cgo='\go -m csv'
+     1> select 1, 2 from sysibm.dual
+     2> cgo
+     1,2
 
 JSqsh comes pre-wired with a number of convenience aliases:
 
