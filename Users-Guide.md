@@ -78,7 +78,7 @@ will pop up a window containing the output:
 
 ![help --gui commands ](https://cloud.githubusercontent.com/assets/1461324/4969375/6d25bb82-685e-11e4-99dd-e61c3e405d21.jpg)
 
-### Redirection and pipes
+### Redirection
 
 The "sh" in jsqsh is short for shell.  This is because jsqsh likes to pretend that it is like a unix shell, supporting the two big features that all good shells provide: the ability to redirect the output of a command to a file, or to pipe the output of a command to another program.
 
@@ -104,7 +104,17 @@ You'll note that even though the output of the command was redirected to a file,
 
 For detailed help on how such redirection works, run `\help redirection`.
 
+### Pipes
 
+Along with the ability to redirect the output of a command to a file, jsqsh can instead send that output off to an external program to process using a pipe ("|").  So, for example, let's say you wanted to send the results of a query to a file off on another system, you could do something like:
+
+    [localhost][gray] 1> select select * from sysibm.systables
+    [localhost][gray] 2> go -m csv | ssh user@othersystem.com 'cat > systables.csv'
+
+or if you are like me and cannot always be bothered with typing those pesky WHERE clauses, you can do:
+
+    [localhost][gray] 1> select select * from sysibm.systables
+    [localhost][gray] 2> go | grep SYSIBM
 
 ## The SQL Buffer
 
@@ -221,6 +231,33 @@ JSqsh's history syntax recall syntax is:
 * **!-_N_**: Recalls the **N**'th previously executed buffer
 * **!..**: Recalls the previously executed buffer. Additional dots may be provided to go further back
 * **!.**: Refers to the current SQL buffer (examples of where this is useful below)
+
+### Buffer commands
+
+A number of jsqsh commands work with SQL buffers.  The following table provides a brief summary of these commands and how they interact with buffers.
+
+Command     | Description
+----------- | ------------
+go          | Executes the statement in the current SQL buffer, then moves that buffer into the history list
+\buf-append | Copies the contents of one buffer onto the end of another buffer
+\buf-copy   | Copies the contents of one buffer over the contents of another buffer
+\buf-edit   | Pulls up the current buffer in an external editor
+\buf-load   | Reads a file into a buffer
+\history    | Displays the most recently executed buffers
+\reset      | Discards the current buffer
+
+Many of these commands take argument that is a form of the history recall syntax.  For example, to load a file into the current buffer, you can do:
+
+    1> \buf-load myquery.sql !.
+    1> select * from sysibm.systables
+    2> 
+
+or, if you wanted to copy the contents of that file to the last SQL buffer:
+
+    1> \buf-load myquery.sql !-1
+    1> 
+
+As usual, use `\help <command>` to get detailed help and examples on these commands.
 
 ## Variables
 
