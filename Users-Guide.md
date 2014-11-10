@@ -1,6 +1,6 @@
   [[Commands|Users-guide#commands]]
 | [[Variables|Users-guide#variables]]
-| [[Editing queries|Users-guide#editing-queries]]
+| [[Editing|Users-guide#editing]]
 
 This page is intended to cover the basic-day-to-day usage of JSqsh.  It assumes that you have already performed the steps covered in [[Getting Started|Getting-started]].
 
@@ -207,7 +207,13 @@ To view the value of a jsqsh variable use the `\echo` command:
     [localhost][gray] 1> \echo $null
     N/A
 
+### Setting variables at startup
+
 JSqsh does not retain the value of variables you have set between executions. To have variables set each time jsqsh starts, place calls to `\set` in your `$HOME/.jsqsh/sqshrc` file, covered [[below|Users-Guide#the-sqshrc-file]].
+
+In addition, you can set variables during startup via the jsqsh command line option **-v** (or **--var**), like so:
+
+    shell$ jsqsh -vnull="N/A"
 
 ### Variable expansion
 
@@ -233,11 +239,28 @@ however, single quotes prevent variable expansion:
     1> \echo 'Hello, $who'
     Hello, $who
 
+### Macros
+
+JSqsh performs variable expansion using a tool called [Velocity](http://velocity.apache.org/engine/devel/user-guide.html). Velocity doesn't just do simple variable expansion but is a full "macro" language, meaning that it allows for conditional expressions and a whole variety of other features.  This can allow you to do all sorts of interesting (if not difficult to read!) things like:
+
+    1> set current schema #if($schema) $schema #else sysibm #end;
+
+This uses Velocity's [IF/ELSE](http://velocity.apache.org/engine/devel/user-guide.html#Conditionals) syntax so that if the `$schema` variable has been set, then that schema will become the current working schema, otherwise the SYSIBM schema will be used.
+
 ### Variables in queries
 
-### The prompt variable
+By default jsqsh will **not** expand variables within queries this is primarily because jsqsh does not know if the '$' character was already part of the language of the server you are currently connected too, and the use of variable expansion can lead to security issues if not carefully utilized.   You can, however, enable variable expansion within queries using the **expand** variable:
 
-## Editing queries
+    1> \set expand=true
+    1> \set who=Scott
+    1> select '$who' from sysibm.dual;
+    +-------+
+    | 1     |
+    +-------+
+    | Scott |
+    +-------+
+
+## Editing
 
 As you type text at the prompt of jsqsh, each line you type is accumulated into a _SQL buffer_ (strictly speaking JSqsh has no idea that you are even typing SQL) until one of the following conditions occurs:
 
