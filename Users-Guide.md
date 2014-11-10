@@ -1,3 +1,7 @@
+  [[Commands|Users-guide#commands]]
+| [[Variables|Users-guide#variables]]
+| [[Editing queries|Users-guide#editing-queries]]
+
 This page is intended to cover the basic-day-to-day usage of JSqsh.  It assumes that you have already performed the steps covered in [[Getting Started|Getting-started]].
 
 ## Commands
@@ -153,7 +157,87 @@ or if you are like me and cannot always be bothered with typing those pesky WHER
     [localhost][gray] 1> select select * from sysibm.systables
     [localhost][gray] 2> go | grep SYSIBM
 
-## The SQL Buffer
+## Variables
+
+Much of jsqsh's behavior can be altered by changing configuration variables using the `\set` command. For example, to change how jsqsh represents the value for NULL, you can set the **null** variable:
+
+    [localhost][gray] 1> select NULL as "NULL" from sysibm.dual;
+    +--------+
+    | NULL   |
+    +--------+
+    | [NULL] |
+    +--------+
+    [localhost][gray] 1> \set null='N/A'
+    [localhost][gray] 1> select NULL as "NULL" from sysibm.dual;
+    +------+
+    | NULL |
+    +------+
+    | N/A  |
+    +------+
+
+You can get a list of configuration variables using `\help vars`:
+
+    [localhost][gray] 1> \help vars
+    Available configuration variables. Use "\help <variable>" to display detailed help for a given variable
+    +---------------------+------------------------------------------------------------+
+    | Variable            | Description                                                |
+    +---------------------+------------------------------------------------------------+
+    | SID                 | Oracle instance to which connection is established         |
+    | autocommit          | Contains the connection's current auto-commit status       |
+    | binstr_fmt          | Changes the manner in which binary values are displayed    |
+    | build_date          | The jsqsh build date                                       |
+    | classpath           | Defines JDBC driver locations                              |
+    | connected           | Indicates whether or not the current session is connected  |
+    | database            | Contains the connection's current database                 |
+    ...
+
+And, detailed help is available for each configuration value using `\help <variable>`:
+
+    [localhost][gray] 1> \help null
+    VARIABLE
+       null - Controls the visual representation of nulls
+
+    DESCRIPTION
+       The ${null} variable is used when displaying null values. The default
+       value is "[NULL]", which will be shown whenever a null value is 
+       encountered.
+
+To view the value of a jsqsh variable use the `\echo` command:
+
+    [localhost][gray] 1> \echo $null
+    N/A
+
+JSqsh does not retain the value of variables you have set between executions. To have variables set each time jsqsh starts, place calls to `\set` in your `$HOME/.jsqsh/sqshrc` file, covered [[below|Users-Guide#the-sqshrc-file]].
+
+### Variable expansion
+
+When variables are used inside of a command execution, the rules for variable expansion are very much like a regular UNIX shell; a dollar sign ($) followed by the name of a variable will be replaced with its value:
+
+    1> \set x=20
+    1> \echo $x
+    20
+
+And you can use curly braces to clearly delimit the beginning and end of the variable name:
+
+    1> \echo xx${x}xx
+    xx20xx
+
+Also, as with a shell, the types of quotes that you provide to an argument of a command determine whether or not variable expansion occurs.  Within double quotes variables will be expanded:
+
+    1> \set who=Scott
+    1> \echo "Hello, $who"
+    Hello, Scott
+
+however, single quotes prevent variable expansion:
+
+    1> \echo 'Hello, $who'
+    Hello, $who
+
+### Variables in queries
+
+### The prompt variable
+
+## Editing queries
 
 As you type text at the prompt of jsqsh, each line you type is accumulated into a _SQL buffer_ (strictly speaking JSqsh has no idea that you are even typing SQL) until one of the following conditions occurs:
 
@@ -296,10 +380,16 @@ or, if you wanted to copy the contents of that file to the last SQL buffer:
 
 As usual, use `\help <command>` to get detailed help and examples on these commands.
 
-## Variables
+### Command line editing
 
+On supported platforms jsqsh provides the ability to edit the current line of text and to scroll up and down through previously entered lines of text using arrow keys.  This facility is provided by a library called [JLine2](https://github.com/jline/jline2/wiki/JLine-2.x-Wiki).  JLine emulates many of the features of the popular [GNU Readline](http://cnswww.cns.cwru.edu/php/chet/readline/rltop.html) library (this library provides command line editing for most linux shells). 
 
+I won't cover much about JLine2 since you should read about it from the project web site, however there are a few things that you should be aware of:
 
+* The library will automatically read your [.inputrc](http://cnswww.cns.cwru.edu/php/chet/readline/readline.html#SEC9) file if it is present, so it **should** honor the style of editing that you have defined for your other shells.
+* You can change the editing mode from within jsqsh using the **editing_mode** variable:
+
+    1> \set editing_mode=vi
 
 
 ## The sqshrc file
