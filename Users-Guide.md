@@ -104,6 +104,8 @@ You'll note that even though the output of the command was redirected to a file,
 
 For detailed help on how such redirection works, run `\help redirection`.
 
+
+
 ## The SQL Buffer
 
 As you type text at the prompt of jsqsh, each line you type is accumulated into a _SQL buffer_ (strictly speaking JSqsh has no idea that you are even typing SQL) until one of the following conditions occurs:
