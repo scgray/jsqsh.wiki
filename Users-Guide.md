@@ -414,6 +414,9 @@ I won't cover much about JLine2 since you should read about it from the project 
 
     1> \set editing_mode=vi
 
+## Connections
+
+
 
 ## The sqshrc file
 
