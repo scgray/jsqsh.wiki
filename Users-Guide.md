@@ -448,6 +448,12 @@ And you can switch between sessions using the **\\session** command as well
     [mybigsql.mydomain.com][gray] 1> \session 1
     Current session: 1 (jdbc:db2://mydb2.mydomain.com:51000/MYDB)
 
+and you can end a session (closing the connection) without quitting jsqsh with the **\\end** command:
+
+    [mydb2.mydomain.com][gray] 1> \end
+    Current session: 2 (jdbc:bigsql://mybigsql.mydomain.com:7052/default)
+    [mybigsql.mydomain.com][gray] 1> 
+
 ## Configuration files
 
 ### The sqshrc file
