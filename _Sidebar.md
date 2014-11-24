@@ -1,7 +1,9 @@
-[[Home]]
-[[What's New?]]
-[[Features]]
-[[Installing]]
-[[Getting Started]]
-[[Users Guide]]
-[[Change History]]
+Navigation
+***
+[[Home]]  
+[[What's New?]]  
+[[Features]]  
+[[Installing]]  
+[[Getting Started]]  
+[[Users Guide]]  
+[[Change History]]  
