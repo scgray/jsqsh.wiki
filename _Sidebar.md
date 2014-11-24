@@ -1,5 +1,4 @@
-Navigation
-***
+Menu  
 [[Home]]  
 [[What's New?]]  
 [[Features]]  
