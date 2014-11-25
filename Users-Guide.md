@@ -557,7 +557,37 @@ Similarly, the `\connect` command has options to **--remove** and **--update** e
 
 ## Configuration files
 
+By and large jsqsh should be usable without having to resort to peeking into its seedy underbelly and poking around into configurations files...but, sometimes it may be necessary or possibly easier.
+
+All configuration files listed below live in:
+
+    $HOME/.jsqsh
+
+(or your whatever your home directory is called on Windows).
+
 ### The sqshrc file
 
+The `$HOME/.jsqsh/sqshrc` is read each time jsqsh is started. The contents of this file are process just as if you had typed them in at the jsqsh prompt, so you can set any jsqsh variable, or execute any command from this file.  The typical use case for this file is to set jsqsh configuration variables to your liking.  For example, here's the contents of my file:
 
+    ## The editor to use during \buf-edit, "vi", or "emacs" commands
+    \set EDITOR=/usr/bin/vi
+    ## The character to use to execute commands
+    \set terminator=';'
+    ## Allow variable expansion within SQL statements
+    \set expand=true
+    ## Show a visual timer during query execution
+    \set timer=true
 
+The double hash (##) is jsqsh's form of comment. Any line starting with this is ignored
+
+### The drivers.xml file
+
+The `$HOME/.jsqsh/drivers.xml` file contains customized driver definitions, after jsqsh launches and loads its internal database of driver definitions it then reads the contents of this file, which may define new drivers or override jsqsh's own definition of the driver.
+
+When you edit a driver with the jsqsh setup wizard (`jsqsh --setup`), then you will find the new definition of the driver in this file.  Unfortunately, I don't yet have proper documentation for the format of this file, so your best bet is to use the setup wizard to at least populate the file before editing.
+
+### The connections.xml file
+
+The `$HOME/.jsqsh/connections.xml` file contains your named connection definitions. This file is edited each time you run the jsqsh setup wizard, or use one of the connection management options to the `\connect` command (as discussed [[here|Users-Guide#named-connections-on-the-command-line]]). 
+
+As with drivers.xml, the format of this file isn't yet properly documented, so it is recommended that you use the setup wizard to at least create an initial entry in this file, then you can edit by hand freely.
