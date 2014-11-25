@@ -513,11 +513,28 @@ In addition, you can use command line options to override values provided by a n
 
 will use the "mydb2" named connection to connect, but it will ignore whatever database was defined for the named connection and instead use OTHERDB.
 
+### Named connections on the command line
 
+The setup wizard is generally the preferred way to work with named connections, but because it is easier than remembering a whole pile of command line options.  But the options are there, none the less!
 
+Picking up from the example in the previous section, once you have determined the correct set of options necessary to connect to your favorite database, you can then add that as a named connection with the **--add** option to `\connect`, like so:
 
+    1> \connect -d db2 -U gray -S mydb2.mydomain.com -p 51000 -D MYDB --add mydb2
+    1>
 
+Note that with **--add** a connection will **not** be established, just saved away in your named connections.  You can view the current set of named connections with the **--list** option:
 
+    1> \connect --list
+    +-----------+--------+----------------------------+--------+-----------+----------+----------+--------+--------+--------+------------+
+    | Name      | Driver | Server                     | Port   | SID       | Username | Password | Domain | Class  | URL    | Properties |
+    +-----------+--------+----------------------------+--------+-----------+----------+----------+--------+--------+--------+------------+
+    | bigsql    | bigsql | [NULL]                     | 7052   | [NULL]    | gray     | *******  | [NULL] | [NULL] | [NULL] | [NULL]     |
+    | db2       | db2    | localhost                  | 50003  | [NULL]    | db2inst1 | *******  | [NULL] | [NULL] | [NULL] | [NULL]     |
+    | deepdb    | db2    | larry.fred.com             | [NULL] | [NULL]    | db2inst1 | *******  | [NULL] | [NULL] | [NULL] | [NULL]     |
+    | oracle    | oracle | ora.cle.com                | [NULL] | O12c2UTF8 | DBCERT   | *******  | [NULL] | [NULL] | [NULL] | [NULL]     |
+    +-----------+--------+----------------------------+--------+-----------+----------+----------+--------+--------+--------+------------+
+
+Similarly, the `\connect` command has options to **--remove** and **--update** existing connections. See `\help \connect` for details.
 
 ## Configuration files
 
