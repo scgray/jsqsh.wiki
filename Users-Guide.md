@@ -1,8 +1,11 @@
-  [[Commands|Users-guide#commands]]
-| [[Variables|Users-guide#variables]]
-| [[Editing|Users-guide#editing]]
+This page is intended to cover the basic-day-to-day usage of JSqsh.  It assumes that you have already performed the steps covered in [[Installing]] and [[Getting Started]].
 
-This page is intended to cover the basic-day-to-day usage of JSqsh.  It assumes that you have already performed the steps covered in [[Getting Started|Getting-started]].
+**Table of Contents**
+* [[Commands|Users-guide#commands]]
+* [[Variables|Users-guide#variables]]
+* [[Editing|Users-guide#editing]]
+* [[Connections and sessions|Users-guide#connections-and-sessions]]
+* [[Configuration files|Users-guide#configuration-files]]
 
 ## Commands
 
@@ -453,6 +456,68 @@ and you can end a session (closing the connection) without quitting jsqsh with t
     [mydb2.mydomain.com][gray] 1> \end
     Current session: 2 (jdbc:bigsql://mybigsql.mydomain.com:7052/default)
     [mybigsql.mydomain.com][gray] 1> 
+
+### Connecting without named connections
+
+The [[Getting Started]] section covers in detail how to set up a _named connection_ in jsqsh, which is a process that, once complete, makes it trivial to connect to a data source, however it does not work well in all situations, for example if you wanted to write a script that can be run anywhere with jsqsh, you do not want to require that connections be pre-defined in order to run the script.
+
+JSqsh also allows connections to be established by providing all connection information directly via command line options--these are options that can be provided either when launching jsqsh or via the **\\connect** command.  Before I got into these command line options, though, it is important to understand how JDBC URL's work in jsqsh.
+
+If you run the `\drivers` command, it will show a list of available JDBC drivers and their URL's:
+
+    1> \drivers
+    +-----------------------+----------+----------------------------------------------------+----------------------------------------------+
+    | Target                | Name     | URL                                                | Class                                        |
+    +-----------------------+----------+----------------------------------------------------+----------------------------------------------+
+    |   IBM Big SQL v1      | bigsql   | jdbc:bigsql://${server}:${port}#if($db)/${db}#end  | com.ibm.biginsights.bigsql.jdbc.BigSQLDriver |
+    | * IBM DB2             | db2      | jdbc:db2://${server}:${port}/${db}                 | com.ibm.db2.jcc.DB2Driver                    |
+    |   Apache Derby Server | derby    | jdbc:derby://${server}:${port}/${db}               | org.apache.derby.jdbc.ClientDriver           |
+    | * Apache Hive         | hive2    | jdbc:hive2://${server}:${port}#if($db)/${db}#end   | org.apache.hive.jdbc.HiveDriver              |
+    |   MS SQL Server       | mssql    | jdbc:microsoft:sqlserver://${server}:${port}       | com.microsoft.jdbc.sqlserver.SQLServerDriver |
+    | * MySQL               | mysql    | jdbc:mysql://${server}:${port}#if($db)/${db}#end   | com.mysql.jdbc.Driver                        |
+    |   Oracle              | oracle   | jdbc:oracle:thin:@${server}:${port}:${SID}         | oracle.jdbc.OracleDriver                     |
+    ...
+
+You'll note that JDBC URL's refer to certain variable names, for example the "db2" driver is defined like so:
+
+    jdbc:db2://${server}:${port}/${db}
+
+These variables need to be provided in order to establish a connection, and it is via command line options that they can be set.  The following table lists command line options that are used for connecting and what variables they correspond to:
+
+Short Option | Long Option  | Variable   | Description
+------------ | ------------ | ---------- | ------------
+**-d**       | **--driver** | ${driver}  | The logical name of the JDBC driver to use
+**-S**       | **--server** | ${server}  | The hostname, ip address, or identifier for the server to connect to
+**-p**       | **--port**   | ${port}    | The that the server is listening on
+**-U**       | **--user**   | ${user}    | Provides the username to connect with. If not provided you will be prompted for it
+**-P**       | **--password** | ${password} | Provides the password to connect with. If not provided you will be prompted for it
+**-D**       | **--database** | ${db}     | Specifies the name of the database to connect to
+**-s**       | **--SID**      | ${SID}    | Specifies the SID to use (typically used for Oracle)
+**-w**       | **--domain**   | ${domain} | The authentication domain to use
+
+So, since the DB2 driver, needs the ${server}, ${port}, and ${db} to connect with, I can connect directly via the jsqsh command line with:
+
+    $ jsqsh -d db2 -U gray -S mydb2.mydomain.com -p 51000 -D MYDB
+
+or, using long options:
+
+    $ jsqsh --driver db2 --user gray --server mydb2.mydomain.com --port 51000 -database MYDB
+
+Similarly, you may also provide the same arguments to the `\connect` command when already at the jsqsh prompt:
+
+    1> \connect -d db2 -U gray -S mydb2.mydomain.com -p 51000 -D MYDB
+
+In addition, you can use command line options to override values provided by a named connection.  For example, the following:
+
+    $ jsqsh --database OTHERDB mydb2
+
+will use the "mydb2" named connection to connect, but it will ignore whatever database was defined for the named connection and instead use OTHERDB.
+
+
+
+
+
+
 
 ## Configuration files
 
