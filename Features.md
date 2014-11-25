@@ -1,12 +1,13 @@
-[[Editing|Features#line-and-query-editing]]
-| [[Commands|Features#commands]]
-| [[Redirection|Features#redirection-and-pipes]]
-| [[Variables|Features#variables]]
-| [[Display styles|Features#display-styles]]
-| [[DDL generation|Features#ddl-generation]]
-| [[Misc|Features#other-features]]
-
 This page provides an overview of the major features available in jsqsh. It is not a comprehensive list, though, so you are highly encouraged to spend some time reading through the builtin documentation that comes with jsqsh via the **\help** command.
+
+**Table of contents**  
+* [[Line and query editing|Features#line-and-query-editing]]
+* [[Commands|Features#commands]]
+* [[Redirection|Features#redirection-and-pipes]]
+* [[Variables|Features#variables]]
+* [[Display styles|Features#display-styles]]
+* [[DDL generation|Features#ddl-generation]]
+* [[Misc|Features#other-features]]
 
 # Line and query editing
 
