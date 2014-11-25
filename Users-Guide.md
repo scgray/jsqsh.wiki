@@ -2,10 +2,29 @@ This page is intended to cover the basic-day-to-day usage of JSqsh.  It assumes 
 
 **Table of Contents**
 * [[Commands|Users-guide#commands]]
+  * [[Getting help|Users-guide#getting-command-help]]
+  * [[Command options|Users-guide#command-options]]
+  * [[Command aliases|Users-guide#command-aliases]]
+  * [[Redirection|Users-guide#redirection]]
+  * [[Pipes|Users-guide#pipes]]
 * [[Variables|Users-guide#variables]]
+  * [[Setting variables at startup|Users-guide#setting-variables-at-startup]]
+  * [[Variable expansion|Users-guide#variable-expansion]]
+  * [[Macros|Users-guide#macros]]
+  * [[Variables in queries|Users-guide#variables-in-queries]]
 * [[Editing|Users-guide#editing]]
+  * [[Editing the SQL Buffer|Users-guide#editing-the-sql-buffer]]
+  * [[Buffer history|Users-guide#buffer-history]]
+  * [[Buffer commands|Users-guide#buffer-commands]]
+  * [[Command line editing|Users-guide#command-line-editing]]
 * [[Connections and sessions|Users-guide#connections-and-sessions]]
+  * [[Session management|Users-guide#session-management]]
+  * [[Connecting without named connections|Users-guide#connecting-without-named-connections]]
+  * [[Named connections on the command line|Users-guide#named-connections-on-the-command-line]]
 * [[Configuration files|Users-guide#configuration-files]]
+  * [[The sqshrc file|Users-guide#the-sqshrc-file]]
+  * [[The drivers.xml file|Users-guide#the-drivers.xml-file]]
+  * [[The connections.xml file|Users-guide#the-connections.xml-file]]
 
 ## Commands
 
