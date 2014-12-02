@@ -5,4 +5,5 @@
 [[Installing]]  
 [[Getting Started]]  
 [[Users Guide]]  
+[[Tips and Tricks]]
 [[Change History]]  
