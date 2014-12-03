@@ -55,6 +55,7 @@ Also, you can set the value for the prompt in a persistent fashion by adding you
 
 The **$timer** variable is used to control jsqsh's display of a running timer of the current query's execution.  The timer doesn't appear until the current query has been running for 5 seconds or longer:
 
+    [db2inst1][gray] 1> \set timer=true
     [db2inst1][gray] 1> select count(*) from really_large_table
     Elapsed time: 01:31:15
 
