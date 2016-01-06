@@ -6,6 +6,7 @@ Most jsqsh commands are preceded with a backslash (`\`), however a number of com
 
 Command           | Alias(s)   | Description
 ------------------|------------|--------------------------------------
+[[\buf-append|\buf_append]] |  | Appends the contents of one SQL buffer into another
 [[\buf-copy|\buf_copy]] |      | Copies the contents of one SQL buffer into another
 [[\connect]]      |            | Establishes a connection to a database
 [[\drivers]]      |            | Displays a list of JDBC drivers known by jsqsh
