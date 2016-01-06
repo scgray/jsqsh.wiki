@@ -8,6 +8,7 @@ Command           | Alias(s)   | Description
 ------------------|------------|--------------------------------------
 [[\connect]]      |            | Establishes a connection to a database
 [[\drivers]]      |            | Displays a list of JDBC drivers known by jsqsh.
+[[\go]]           | go         | Executes the contents of the current buffer
 [[\echo]]         |            | Displays a line of text
 [[\history]]      |            | Displays a history of SQL statements executed
 [[\quit]]         | quit       | Exits jsqsh
