@@ -1,8 +1,8 @@
-## SYNOPSIS
+## Synopsis
 
 `\connect [options] [connection-name]`
               
-## DESCRIPTION
+## Description
 
 The `\connect` command attempts to establish a JDBC connection to a database 
 server.  If a connection is successfully established then the connection 
@@ -10,7 +10,7 @@ becomes the active connection for the current session. If the session already
 had a connection established, then the existing connection is closed and 
 replaced with the new connection.
               
-## CONNECTION OPTIONS
+## Connection options
 
 The following options may be used to specify information required to establish 
 a database connection (or whatever your chosen JDBC driver considers a 
@@ -118,9 +118,9 @@ or used by all drivers.
    If provided, this indicates the logical connection name that should be 
    used to establish the connection. If additional arguments are provided, 
    then they will override the same options associated with the logical 
-   connection name. See **NAMED CONNECTIONS** below for details.
+   connection name. See **Named connections** below for details.
                       
-## NAMED CONNECTION OPTIONS
+## Named connection options
 
 Because many options may be required to establish a connection, it can be
 quite tedious to provide these options each and every time you connect,
@@ -128,16 +128,16 @@ so jsqsh provides a mechanism by which you can establish a name for a given
 set of connection properties and then use this name instead of providing
 all of the connection properties.
    
-See **NAMED CONNECTIONS**, below, for details.
+See **Named connections**, below, for details.
    
 ### --list (-l)
-  Lists all available logical connection names. See **NAMED CONNECTIONS**
+  Lists all available logical connection names. See **Named connections**
   below for details.
                       
 ### --add=*name* (-a *name*)
 
   This option is used to define (or replace) a logical connection name. 
-  See **NAMED CONNECTIONS** below for details.
+  See **Named connections** below for details.
  
 ### --update (-R)
 
@@ -160,7 +160,7 @@ See **NAMED CONNECTIONS**, below, for details.
   When used with the --list option, causes the connection password to 
   be displayed in clear-text.
 
-## NAMED CONNECTIONS
+## Named connections
 
 Because a relatively significant number of parameters are required to
 be passed to \connect in order to establish a connection, jsqsh provides
@@ -215,7 +215,7 @@ To delete a logical connection name, use the --remove argument:
  Logical connection names are persistent (they exist between executions
  of jsqsh) and are defined in the file `$HOME/.jsqsh/connections.xml`.
    
-## DEFAULT VALUES
+## Default values
 
 For any of the variables set by options described in the OPTIONS 
 section, above, you may provide a default for that variable by
@@ -226,13 +226,13 @@ prefixing the variable name with "dflt_" in your session. For example:
 would cause default value of `${port}` to be 5555 unless the `-p` option
 is provided to override that value.
    
-## VARIABLES SET
+## Variables set
 
 After a connection is successfully established, the variables described
 in the OPTIONS section will be available privately to your session. 
 Thus, the variable $port would expand to be the port that was used
 when connecting to your session.
 
-## SEE ALSO
+## See also
 
 [[\set]], [[\drivers]]
