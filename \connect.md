@@ -19,7 +19,7 @@ connection).
 In the help description below, you will see references to variables like
 `${db}` or `${server}`. When an option says that it sets a given variable,
 what is referring to is that if you look at a driver definition using the
-command `\drivers`, like so:
+command [[\drivers]], like so:
    
     1> \drivers
     +-----------------+-------------+--------------------------------
@@ -111,7 +111,7 @@ or used by all drivers.
 
   Create a new session for this connect without closing the connection 
   in the current session. You can manage, view, and switch active sessions 
-  with the \session command.
+  with the [[\session]] command.
                       
 ### connection-name
 
@@ -232,4 +232,7 @@ After a connection is successfully established, the variables described
 in the OPTIONS section will be available privately to your session. 
 Thus, the variable $port would expand to be the port that was used
 when connecting to your session.
-               
+
+## SEE ALSO
+
+[[\set]], [[\drivers]]
