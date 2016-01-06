@@ -18,21 +18,21 @@ ASE. Additional drivers can be made available in one of three ways:
 2. Making sure the driver is  contained in your CLASSPATH environment
    variable, e.g., for UNIX or cygwin:
 
-      $ CLASSPATH=/path/to/some/jdbc/driver.jar:"$CLASSPATH"
-      $ export CLASSPATH
+        $ CLASSPATH=/path/to/some/jdbc/driver.jar:"$CLASSPATH"
+        $ export CLASSPATH
 
    or, for Windows:
    
-      C:\> set CLASSPATH=/path/to/some/jdbc/driver.jar; %CLASSPATH%
+        C:\> set CLASSPATH=/path/to/some/jdbc/driver.jar; %CLASSPATH%
         
 3. Alternatively, you can add a JDBC driver implementation to jsqsh's
    startup jar directory. The path to this directory can vary from
    platform to platform but can typically be found in one of the
    following locations relative to where the jsqsh binary is located:
 
-      ../lib
-      ../share
-      ../share/jsqsh
+        ../lib
+        ../share
+        ../share/jsqsh
 
 ## Driver definition file
 
