@@ -1,3 +1,5 @@
+# \buf-copy
+
 ## Synopsis
 
 `\buf-copy src-buf [dst-buf]`
