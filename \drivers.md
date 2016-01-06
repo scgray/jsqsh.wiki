@@ -12,8 +12,8 @@ JSqsh comes bundled with one JDBC driver (jtds) which should
 be sufficient to communicate with Microsoft SQL Server or Sybase
 ASE. Additional drivers can be made available in one of three ways:
    
-1. Setting the ${classpath} jsqsh variable to a location containing
-   JDBC jar(s) for the driver(s) you want (see [[classpath]]).
+1. Setting the ${[[classpath]]} jsqsh variable to a location containing
+   JDBC jar(s) for the driver(s) you want.
    
 2. Making sure the driver is  contained in your CLASSPATH environment
    variable, e.g., for UNIX or cygwin:
