@@ -7,6 +7,7 @@ Most jsqsh commands are preceded with a backslash (`\`), however a number of com
 Command           | Alias(s)   | Description
 ------------------|------------|--------------------------------------
 [[\connect]]      |            | Establishes a connection to a database
+[[\drivers]]      |            | Displays a list of JDBC drivers known by jsqsh.
 [[\echo]]         |            | Displays a line of text
 [[\quit]]         | quit       | Exits jsqsh
 [[\session]]      |            | Displays set of sessions or switches to another session
