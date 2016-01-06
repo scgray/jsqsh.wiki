@@ -4,8 +4,9 @@ This section contains reference information for all jsqsh:
 
 Command           | Description
 ------------------|--------------------------------------------------
-[[\connect]]      | Establishes a connection to a database.
-[[\echo]]         | Displays a line of text.
+[[\connect]]      | Establishes a connection to a database
+[[\echo]]         | Displays a line of text
+[[\session]]      | Displays set of sessions or switches to another session
 
 ## Configuration Variables
 ## General topics
