@@ -10,6 +10,7 @@ Command           | Alias(s)   | Description
 [[\drivers]]      |            | Displays a list of JDBC drivers known by jsqsh
 [[\go]]           | go         | Executes the contents of the current buffer
 [[\echo]]         |            | Displays a line of text
+[[\help]]         |            | Displays help information
 [[\history]]      |            | Displays a history of SQL statements executed
 [[\quit]]         | quit       | Exits jsqsh
 [[\reset]]        |            | Clears the current SQL buffer of its contents
