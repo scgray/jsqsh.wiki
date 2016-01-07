@@ -6,5 +6,6 @@
 [[Getting Started]]  
 [[Users Guide]]  
 [[Reference]]  
+&nbsp;&nbsp;&nbsp;[[Commands|Command Reference]]  
 [[Tips and Tricks]]  
 [[Change History]]  
