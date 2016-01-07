@@ -1,5 +1,5 @@
 This section contains reference information for all jsqsh:
 
-* [[Commands|Commands Reference]]
+* [[Commands|Command Reference]]
 * [[Variables|Variable Reference]]
 * [[General topics|Topics Reference]]
