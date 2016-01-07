@@ -31,6 +31,7 @@ Command           | Alias(s)   | Description
 [[\select]]       |            | Generates a SELECT using table definitions<
 [[\session]]      |            | Displays set of sessions or switches to another session
 [[\set]]          |            | Sets a variable or displays all variables
+[[\show]]         |            | Show various types of database metadata
 [[\tables]]       |            | Displays tables, views, synonyms, etc.
 [[\tree]]         |            | Displays a tree view of tables
 [[\unset]]        |            | Removes a jsqsh variable
