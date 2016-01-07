@@ -22,6 +22,7 @@ Command           | Alias(s)   | Description
 [[\reset]]        |            | Clears the current SQL buffer of its contents
 [[\session]]      |            | Displays set of sessions or switches to another session
 [[\set]]          |            | Sets a variable or displays all variables
+[[\tables]]       |            | Displays tables, views, synonyms, etc.
 [[\unset]]        |            | Removes a jsqsh variable
 
 ## Configuration Variables
