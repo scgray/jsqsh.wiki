@@ -32,6 +32,7 @@ Command           | Alias(s)   | Description
 [[\select]]       |            | Generates a SELECT using table definitions<
 [[\session]]      |            | Displays set of sessions or switches to another session
 [[\set]]          |            | Sets a variable or displays all variables
+[[\setup]]        |            | Simple guided setup for managing named connections
 [[\show]]         |            | Show various types of database metadata
 [[\stack]]        |            | Display the stack trace of the most recently displayed error message
 [[\tables]]       |            | Displays tables, views, synonyms, etc.
