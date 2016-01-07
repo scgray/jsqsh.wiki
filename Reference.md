@@ -12,6 +12,7 @@ Command           | Alias(s)   | Description
 [[\buf-edit|\buf_edit]] | vi, emacs | Edit a SQL buffer
 [[\buf-load|\buf_load]] | :r   | Load an external file into a SQL buffer
 [[\connect]]      |            | Establishes a connection to a database
+[[\create]]       |            | Generates a CREATE TABLE using table definitions
 [[\databases]]    | \dbs       | Displays list of available databases (catalogs)
 [[\describe]]     |            | Displays a description of a database object
 [[\drivers]]      |            | Displays a list of JDBC drivers known by jsqsh
@@ -26,6 +27,7 @@ Command           | Alias(s)   | Description
 [[\procs]]        |            | Displays stored procedures
 [[\quit]]         | quit       | Exits jsqsh
 [[\reset]]        |            | Clears the current SQL buffer of its contents
+[[\select]]       |            | Generates a SELECT using table definitions<
 [[\session]]      |            | Displays set of sessions or switches to another session
 [[\set]]          |            | Sets a variable or displays all variables
 [[\tables]]       |            | Displays tables, views, synonyms, etc.
