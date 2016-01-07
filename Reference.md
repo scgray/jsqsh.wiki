@@ -10,6 +10,7 @@ Command           | Alias(s)   | Description
 [[\buf-append|\buf_append]] |  | Appends the contents of one SQL buffer into another
 [[\buf-copy|\buf_copy]] |      | Copies the contents of one SQL buffer into another
 [[\buf-edit|\buf_edit]] | vi, emacs | Edit a SQL buffer
+[[\buf-load|\buf_load]] | :r   | Load an external file into a SQL buffer
 [[\connect]]      |            | Establishes a connection to a database
 [[\drivers]]      |            | Displays a list of JDBC drivers known by jsqsh
 [[\end]]          |            | End the current session
