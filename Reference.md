@@ -18,8 +18,10 @@ Command           | Alias(s)   | Description
 [[\end]]          |            | End the current session
 [[\go]]           | go         | Executes the contents of the current buffer
 [[\echo]]         |            | Displays a line of text
+[[\eval]]         | :e         | Read and execute an input file full of SQL
 [[\help]]         |            | Displays help information
 [[\history]]      |            | Displays a history of SQL statements executed
+[[\insert]]       |            | Generates INSERT statements from a query result
 [[\macro]]        |            | Creates a velocimacro from the current buffer
 [[\procs]]        |            | Displays stored procedures
 [[\quit]]         | quit       | Exits jsqsh
