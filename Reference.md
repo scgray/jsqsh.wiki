@@ -11,6 +11,7 @@ Command           | Alias(s)   | Description
 [[\buf-copy|\buf_copy]] |      | Copies the contents of one SQL buffer into another
 [[\buf-edit|\buf_edit]] | vi, emacs | Edit a SQL buffer
 [[\buf-load|\buf_load]] | :r   | Load an external file into a SQL buffer
+[[\call]]         |            | Call a prepared statement
 [[\connect]]      |            | Establishes a connection to a database
 [[\create]]       |            | Generates a CREATE TABLE using table definitions
 [[\databases]]    | \dbs       | Displays list of available databases (catalogs)
