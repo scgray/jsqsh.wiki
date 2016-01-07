@@ -13,6 +13,7 @@ Command           | Alias(s)   | Description
 [[\buf-load|\buf_load]] | :r   | Load an external file into a SQL buffer
 [[\connect]]      |            | Establishes a connection to a database
 [[\databases]]    | \dbs       | Displays list of available databases (catalogs)
+[[\describe]]     |            | Displays a description of a database object
 [[\drivers]]      |            | Displays a list of JDBC drivers known by jsqsh
 [[\end]]          |            | End the current session
 [[\go]]           | go         | Executes the contents of the current buffer
