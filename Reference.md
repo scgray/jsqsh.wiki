@@ -25,6 +25,7 @@ Command           | Alias(s)   | Description
 [[\history]]      |            | Displays a history of SQL statements executed
 [[\insert]]       |            | Generates INSERT statements from a query result
 [[\macro]]        |            | Creates a velocimacro from the current buffer
+[[\prepare]]      |            | Display prepared query metadata
 [[\procs]]        |            | Displays stored procedures
 [[\quit]]         | quit       | Exits jsqsh
 [[\reset]]        |            | Clears the current SQL buffer of its contents
@@ -32,6 +33,7 @@ Command           | Alias(s)   | Description
 [[\session]]      |            | Displays set of sessions or switches to another session
 [[\set]]          |            | Sets a variable or displays all variables
 [[\show]]         |            | Show various types of database metadata
+[[\stack]]        |            | Display the stack trace of the most recently displayed error message
 [[\tables]]       |            | Displays tables, views, synonyms, etc.
 [[\tree]]         |            | Displays a tree view of tables
 [[\unset]]        |            | Removes a jsqsh variable
