@@ -18,6 +18,7 @@ Command           | Alias(s)   | Description
 [[\echo]]         |            | Displays a line of text
 [[\help]]         |            | Displays help information
 [[\history]]      |            | Displays a history of SQL statements executed
+[[\procs]]        |            | Displays stored procedures
 [[\quit]]         | quit       | Exits jsqsh
 [[\reset]]        |            | Clears the current SQL buffer of its contents
 [[\session]]      |            | Displays set of sessions or switches to another session
