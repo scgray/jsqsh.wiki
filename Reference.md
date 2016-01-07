@@ -8,6 +8,7 @@ Command           | Alias(s)   | Description
 ------------------|------------|--------------------------------------
 [[\buf-append|\buf_append]] |  | Appends the contents of one SQL buffer into another
 [[\buf-copy|\buf_copy]] |      | Copies the contents of one SQL buffer into another
+[[\buf-edit|\buf_edit]] |      | Edit a SQL buffer
 [[\connect]]      |            | Establishes a connection to a database
 [[\drivers]]      |            | Displays a list of JDBC drivers known by jsqsh
 [[\go]]           | go         | Executes the contents of the current buffer
