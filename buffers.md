@@ -2,10 +2,10 @@
     
 Each time you create and execute a SQL statement, that statement is saved
 away into your SQL buffer history. The list of prior SQL statements 
-can be displayed using the '\history' command.
+can be displayed using the `\history` command.
 
 Many jsqsh command allow you to refer to SQL buffers via special syntax,
-each starting with an exclamation character (!).  This syntax allows for
+each starting with an exclamation character (`!`).  This syntax allows for
 the following forms:
 
 * `!.`  
