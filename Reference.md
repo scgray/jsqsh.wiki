@@ -6,11 +6,13 @@ Most jsqsh commands are preceded with a backslash (`\`), however a number of com
 
 Command           | Alias(s)   | Description
 ------------------|------------|--------------------------------------
+[[\alias]]        |            | Create a command alias
 [[\buf-append|\buf_append]] |  | Appends the contents of one SQL buffer into another
 [[\buf-copy|\buf_copy]] |      | Copies the contents of one SQL buffer into another
 [[\buf-edit|\buf_edit]] | vi, emacs | Edit a SQL buffer
 [[\connect]]      |            | Establishes a connection to a database
 [[\drivers]]      |            | Displays a list of JDBC drivers known by jsqsh
+[[\end]]          |            | End the current session
 [[\go]]           | go         | Executes the contents of the current buffer
 [[\echo]]         |            | Displays a line of text
 [[\help]]         |            | Displays help information
