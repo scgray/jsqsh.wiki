@@ -32,6 +32,7 @@ Command           | Alias(s)   | Description
 [[\session]]      |            | Displays set of sessions or switches to another session
 [[\set]]          |            | Sets a variable or displays all variables
 [[\tables]]       |            | Displays tables, views, synonyms, etc.
+[[\tree]]         |            | Displays a tree view of tables
 [[\unset]]        |            | Removes a jsqsh variable
 
 ## Configuration Variables
