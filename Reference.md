@@ -20,6 +20,7 @@ Command           | Alias(s)   | Description
 [[\echo]]         |            | Displays a line of text
 [[\help]]         |            | Displays help information
 [[\history]]      |            | Displays a history of SQL statements executed
+[[\macro]]        |            | Creates a velocimacro from the current buffer
 [[\procs]]        |            | Displays stored procedures
 [[\quit]]         | quit       | Exits jsqsh
 [[\reset]]        |            | Clears the current SQL buffer of its contents
