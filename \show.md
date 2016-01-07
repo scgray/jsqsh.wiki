@@ -58,7 +58,9 @@ and the following shows all tables that start with a "p" across all catalogs
    
     \show tables %.%.p%
 
-## Sub-commands   
+## Sub-commands
+
+### \show attributes
 
 `\show attributes [-p pattern] [[[catalog.]schema-pattern.]type-pattern]`
    
@@ -66,41 +68,57 @@ Displays the attributes of a user defined type (UDT).  The `-p` option
 may be used to provide additional filtering for attributes matching the
 provided pattern. 
        
+### \show catalogs
+
 `\show catalogs`
    
 Shows the set of catalogs (typically databases) that are available 
 within the target server. This command has no options.
        
+### \show client info
+
 `\show client info`
        
 Displays the client driver information properties (if any).
    
+### \show column privs
+
 `\show column privs [-p col-pattern] [[[catalog.]schema-pattern.]obj-pattern]`
        
  Displays permissions for coluns of a table. The "-p" flag may be used to
  further restrict the output to just columns matching the specified pattern.
        
+### \show columns
+
 `\show columns [-e] [-p col-pattern] [[[catalog.]schema-pattern.]obj-pattern]`
        
 Displays columns for a table or set of tables. The `-e` flag can be used
 to reduce the number of columns displayed to what is considered the
 "essential" set of columns. The `-p` flag may be used to restrict the
 output to just columns matching the specified pattern
+
+### \show driver version
        
 `\show driver version`
    
 Displays JDBC driver version information.
        
+### \show exported keys
+
 `\show exported keys [[catalog.]schema.]obj-name`
    
 Displays a description of the foriegn key columns that reference a 
 given table's primary key columns (the foreign key is exported by a
 table).
    
+### \show features
+
 `\show features`
    
 Displays a list of supported server features.
     
+### \show function params
+
 `\show function params [-e] [-p param-pattern] [[[catalog.]schema-pattern.]func-pattern]`
        
 Displays parameter information for a function or set of functions.
@@ -108,12 +126,16 @@ The function-pattern argument can be used to filter to specific
 functions. The `-e` flag limits the set of columns returned those that
 are most likely to prove useful. The -p flag allows for an additional
 pattern to filter only specific parameters.
+
+### \show functions
        
 `\show functions [-e] [[[catalog.]schema-pattern.]func-pattern]`
        
 Displays a list of functions matching the provided search criteria. The
 `-e` flag limits the set of columns returned to those that are considered
 most likely to be useful.
+
+### \show imported keys
    
 `\show imported keys [[catalog.]schema.]table`
    
@@ -121,9 +143,13 @@ Retrieves a description of the primary key columns that are referenced
 by the given table's foreign key columns (the primary keys imported 
 by a table)
        
+### \show primary keys
+
 `\show primary keys [[catalog.]schema.]table`
    
 Displays the primary keys for a given table or set of tables.
+
+### \show procedure params
        
 `\show procedure params [-e] [-p param-pat] [[[catalog.]schema-pattern.]proc-pattern]`
        
@@ -133,32 +159,46 @@ procedures. The `-e` flag reduces the display output to columns that
 are most likely to be considered useful. The `-p` flag can be used to
 further filter the list of parameters.
        
+### \show procedures
+
 `\show procedures [[[catalog.]schema-pattern.]proc-pattern]`
        
 Displays a list of procedures matching the provided search criteria.
        
+### \show server version
+
 `\show server version`
    
 Shows server version and product information.
+
+### \show schemas
        
 `\show schemas [[catalog.]schema-pattern]`
        
 Lists the available schemas in a catalog
        
+### \show super tables
+
 `\show super tables [[[catalog.]schema-pattern.]table-pattern]`
        
 Retrieves a description of the table hierarchies defined in a particular 
 schema in this database.
        
+### \show super types
+
 `\show super types [[[catalog.]schema-pattern.]type-pattern]`
    
 Retrieves a description of the user-defined type (UDT) hierarchies defined 
 in a particular schema in this database.
        
+### \show table privs
+
 `\show table privs [[[catalog.]schema-pattern.]table-pattern]`
    
 Displays information able privileges on a given table.        
       
+### \show tables
+
 `\show tables [-e] [-T type] [[[catalog.]schema-pattern.]table-pattern]`
    
 Displays information about any tabular object that appears in the
@@ -168,22 +208,30 @@ types can be determined using `\show table types`).  The `-e` flag
 reduces the number of columns returned to just basic information 
 about the tables (catalog, schema, name, and type).
        
+### \show table types
+
 `\show table types`
     
 Shows the available types of tables in the database. The names returned
 in this list, can be used to filter tables in the `\show tables` command.
        
+### \show types
+
 `\show types [-e]`
    
 Lists the available data types in the server. The `-e` flag can be used
 to produce a more simplified set of information about the available types.
        
+### \show user types
+
 `\show user types [[[catalog.]schema-pattern.]type-pattern]`
    
 Lists the available data user defined types in the server. The 
 type-pattern argument may be used to restrict the list of types
 to a specific set.
        
+### \show version columns
+
 `\show version columns [[[catalog.]schema.]table`
    
 Retrieves a description of a table's columns that are automatically 
