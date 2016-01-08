@@ -1,4 +1,4 @@
-Most jsqsh commands are preceded with a backslash (`\`), however a number of commands come with built-in aliases for convenience.
+Most jsqsh commands are preceded with a backslash (`\`), however a number of commands come with built-in aliases for convenience (see the **Alias(s)** column).  Most jsqsh command take additional command line arguments, for details on how command line arguments work within jsqsh see [[Command arguments]].
 
 Command           | Alias(s)   | Description
 ------------------|------------|--------------------------------------
