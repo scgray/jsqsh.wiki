@@ -25,7 +25,7 @@ Variable | Description
 [[exec_mode]] | The SQL execution style for the current connection
 [[exit_on]] | Cause a session to exit on command failure
 [[expand]] | Determines if SQL will have variable expansion performed
-[[fail_count]] | Contains the connection's current database
+[[fail_count]] | The number of commands that have exited in error
 [[fetchsize]] | The number of rows per fetch to be retrieved
 [[fmt_date]] | Controls the representation of date
 [[fmt_datetime]] | Controls the representation of datatimes
