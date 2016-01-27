@@ -118,7 +118,7 @@
    * If a session is established, then the style name must be a valid
      display style for that type of session.
    
-   This means that you cannot use `${style}` to set the display style of a non-
+This means that you cannot use `${style}` to set the display style of a non-
    SQL session type before the session is started, and when the session ends
    the value of `${style}` will revert to the current SQL display style.
 
