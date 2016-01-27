@@ -280,7 +280,7 @@ This option may be provided more than once to set multiple variables.
 
 ### --width=*width* (-W *width*)
 
-For certain display styles, such as [[perfect]], jsqsh will attempt to fit
+For certain display styles, such as `perfect` (see [[style]]), jsqsh will attempt to fit
 the columns to the current display width.  The `--width` (`-W`) option allows
 you to force the screen width to the specified value.
 
