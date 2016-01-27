@@ -14,15 +14,17 @@ Since there are no platform specific builds, it may seem strange to have a secti
 
 * Windows x86 (32bit and 64bit)
 * Linux x86 (32bit and 64bit)
-* MacOS (line editing only)
+* MacOS X
+* Power PC 64bit (LE and BE)
+* Z Series (s390x)
 
-**NOTE** I would love it if someone would like to help out with other platforms. Specifically, I'm looking for MacOS support help!  Ping me at scottgray1@gmail.com if you can help.
+If you'd like to help port to additional platforms, please ping me at scottgray1@gmail.com.
 
 If you don't see the platform you are running on listed above, does that mean jsqsh won't work? Absolutely not! It just means that certain features will be disabled.
 
 ### Pre-requisites ###
 
-You don't need much, just Java 1.6 or higher installed and in your path.
+You don't need much, just Java 1.7 or higher installed and in your path.
 
 ### Installing .tar or .zip packages (all platforms)
 
