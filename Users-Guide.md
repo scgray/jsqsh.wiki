@@ -106,7 +106,7 @@ will pop up a window containing the output:
 
 ### Command aliases
 
-Sometimes the command names in jsqsh can be rather verbose (like [[\buf-edit|\\buf_edit]]) or typing the backslash character can be anger some people.  To alleviate the such anxieties, jsqsh allows an [[alias|\alias]] to be established for a given command.  For example:
+Sometimes the command names in jsqsh can be rather verbose (like [[\buf-edit|\buf_edit]]) or typing the backslash character can be anger some people.  To alleviate the such anxieties, jsqsh allows an [[alias|\alias]] to be established for a given command.  For example:
 
     1> \alias sayonara=\quit
 
