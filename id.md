@@ -9,4 +9,4 @@
    
 ## See also
 
-   [[prompt]], [[\sessions]]
+   [[prompt]], [[\session]]
