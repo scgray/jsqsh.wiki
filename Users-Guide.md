@@ -30,7 +30,7 @@ This page is intended to cover the basic-day-to-day usage of JSqsh.  It assumes 
 
 When you start up jsqsh it will drop you straight into its prompt (well, the first time, it will enter a setup wizard and _then_ drop you into a prompt):
 
-    JSqsh Release 2.1.0, Copyright (C) 2007-2014, Scott C. Gray
+    JSqsh Release 2.1.0, Copyright (C) 2007-2015
     Type \help for available help topics. Using JLine.
     1> 
 
@@ -42,7 +42,7 @@ each time you type something into the prompt, jsqsh looks at the line you just e
 
 An interesting thing to note is that _jsqsh doesn't understand SQL at all_! In fact, frankly, it doesn't even know or care if the thing you are connected to speaks SQL or some other language.  As a result, jsqsh tries to take care that most of its commands start with a leading backslash (\\) to try to make sure that it doesn't try to interpret something that you intended to send to the database.  
 
-For example, jsqsh has a command called `\set` used to set a jsqsh configuration variable (see [[Variables|Users-Guide#variables]], below), like so:
+For example, jsqsh has a command called [[\set]] used to set a jsqsh configuration variable (see [[Variables|Users-Guide#variables]], below), like so:
 
     1> \set prompt='hi $lineno> '
     hi 1> 
@@ -51,7 +51,7 @@ many database SQL dialects have a statement called SET, so it would have been a 
 
 ### Getting command help
 
-To see a list of commands supported by jsqsh, use `\help commands`:
+To see a list of commands supported by jsqsh, use `\help commands` (see [[\help]]):
 
     1> \help commands
     Available commands. Use "\help <command>" to display detailed help for a given command
@@ -106,11 +106,11 @@ will pop up a window containing the output:
 
 ### Command aliases
 
-Sometimes the command names in jsqsh can be rather verbose (like `\buf-edit`) or typing the backslash character can be anger some people.  To alleviate the such anxieties, jsqsh allows an alias to be established for a given command.  For example:
+Sometimes the command names in jsqsh can be rather verbose (like [[\buf-edit|\\buf_edit]]) or typing the backslash character can be anger some people.  To alleviate the such anxieties, jsqsh allows an [[alias|\alias]] to be established for a given command.  For example:
 
     1> \alias sayonara=\quit
 
-establishes an alias for the `\quit` command called "sayonara". So, now to quit out of jsqsh, you can do:
+establishes an alias for the [[\quit]] command called "sayonara". So, now to quit out of jsqsh, you can do:
 
     1> sayonara
     shell $
@@ -143,14 +143,14 @@ Alias definitions are not remembered after you query out of jsqsh, so you typica
 
 ### Redirection
 
-The "sh" in jsqsh is short for shell.  This is because jsqsh likes to pretend that it is like a unix shell, supporting the two big features that all good shells provide: the ability to redirect the output of a command to a file, or to pipe the output of a command to another program.
+The "sh" in jsqsh is short for shell.  This is because jsqsh likes to pretend that it is like a unix shell, supporting the two big features that all good shells provide: the ability to [[redirect|redirection]] the output of a command to a file, or to pipe the output of a command to another program.
 
 For example, if you want to run a query and send its output to a file, rather than to your screen, you can do:
 
     1> select * from sysibm.systables
     2> go -m csv > systables.csv
 
-The "go" command will execute the select select, the `-m csv` option to "go" will cause the output to be rendered in comma separated value format, and the `> systables.csv` will send all output to a file called **systables.csv**.
+The [[go|\go]] command will execute the select select, the `-m csv` option to "go" will cause the output to be rendered in comma separated value format, and the `> systables.csv` will send all output to a file called **systables.csv**.
 
 As with a unix shell, all programs send most of their output to stdout ("standard output", the "normal" place to send output), and errors go to stderr (the "error output"), so if you did the above but, say, your SQL contained syntax errors you'd see:
 
@@ -165,7 +165,7 @@ You'll note that even though the output of the command was redirected to a file,
     [localhost][gray] 1> select select * from sysibm.systables
     [localhost][gray] 2> go -m csv > systables.csv 2>&1
 
-For detailed help on how such redirection works, run `\help redirection`.
+For detailed help on how such redirection works, run `\help redirection` (or click [[here|redirection]]).
 
 ### Pipes
 
@@ -181,7 +181,7 @@ or if you are like me and cannot always be bothered with typing those pesky WHER
 
 ## Variables
 
-Much of jsqsh's behavior can be altered by changing configuration variables using the `\set` command. For example, to change how jsqsh represents the value for NULL, you can set the **null** variable:
+Much of jsqsh's behavior can be altered by changing configuration variables using the [[\set]] command. For example, to change how jsqsh represents the value for NULL, you can set the [[null]] variable:
 
     [localhost][gray] 1> select NULL as "NULL" from sysibm.dual;
     +--------+
@@ -213,7 +213,7 @@ You can get a list of configuration variables using `\help vars`:
     | database            | Contains the connection's current database                 |
     ...
 
-And, detailed help is available for each configuration value using `\help <variable>`:
+And, detailed help is available for each configuration value using `\help <variable>` or you can use the [[Variables Reference]]:
 
     [localhost][gray] 1> \help null
     VARIABLE
@@ -224,22 +224,24 @@ And, detailed help is available for each configuration value using `\help <varia
        value is "[NULL]", which will be shown whenever a null value is 
        encountered.
 
-To view the value of a jsqsh variable use the `\echo` command:
+To view the value of a jsqsh variable use the [[\echo]] command:
 
     [localhost][gray] 1> \echo $null
     N/A
 
 ### Setting variables at startup
 
-JSqsh does not retain the value of variables you have set between executions. To have variables set each time jsqsh starts, place calls to `\set` in your `$HOME/.jsqsh/sqshrc` file, covered [[below|Users-Guide#the-sqshrc-file]].
+JSqsh does not retain the value of variables you have set between executions. To have variables set each time jsqsh starts, place calls to [[\set]] in your `$HOME/.jsqsh/sqshrc` file, covered [[below|Users-Guide#the-sqshrc-file]].
 
 In addition, you can set variables during startup via the jsqsh command line option **-v** (or **--var**), like so:
 
     shell$ jsqsh -vnull="N/A"
 
+the complete set of jsqsh command line arguments can be found [[here|jsqsh]].
+
 ### Variable expansion
 
-When variables are used inside of a command execution, the rules for variable expansion are very much like a regular UNIX shell; a dollar sign ($) followed by the name of a variable will be replaced with its value:
+When variables are used inside of a command execution, the rules for variable expansion are very much like a regular UNIX shell; a dollar sign (`$`) followed by the name of a variable will be replaced with its value:
 
     1> \set x=20
     1> \echo $x
@@ -271,7 +273,7 @@ This uses Velocity's [IF/ELSE](http://velocity.apache.org/engine/devel/user-guid
 
 ### Variables in queries
 
-By default jsqsh will **not** expand variables within queries this is primarily because jsqsh does not know if the '$' character was already part of the language of the server you are currently connected too, and the use of variable expansion can lead to security issues if not carefully utilized.   You can, however, enable variable expansion within queries using the **expand** variable:
+By default jsqsh will **not** expand variables within queries this is primarily because jsqsh does not know if the '$' character was already part of the language of the server you are currently connected too, and the use of variable expansion can lead to security issues if not carefully utilized.   You can, however, enable variable expansion within queries using the $[[expand]] variable:
 
     1> \set expand=true
     1> \set who=Scott
@@ -284,9 +286,9 @@ By default jsqsh will **not** expand variables within queries this is primarily 
 
 ## Editing
 
-As you type text at the prompt of jsqsh, each line you type is accumulated into a _SQL buffer_ (strictly speaking JSqsh has no idea that you are even typing SQL) until one of the following conditions occurs:
+As you type text at the prompt of jsqsh, each line you type is accumulated into a [[SQL buffer|buffers]] (strictly speaking JSqsh has no idea that you are even typing SQL) until one of the following conditions occurs:
 
-* It looks at the first word you entered on the line to see if it is a command that it recognizes, like **go** or **\help**, if it is then it executes the command (run `\help commands` to see a list of all available jsqsh commands). 
+* It looks at the first word you entered on the line to see if it is a command that it recognizes, like [[go|\go]] or [[\help]], if it is then it executes the command (run `\help commands` to see a list of all available jsqsh commands). 
 * It looks at the end of the line you just entered to see if it ends with the statement terminator (a semicolon by default), if it is then the statement is executed (this behavior is covered in detail [[here|Getting-started#the-statement-terminator]]). 
 
 For example, in the following:
@@ -301,7 +303,7 @@ For example, in the following:
     +--------+
     1 row in results(first row: 0.0s; total: 0.0s)
 
-The first two lines were accumulated into the _SQL buffer_ until the "go" command was executed.  The "go" command takes whatever was in the buffer and executes it through the current database connection.
+The first two lines were accumulated into the [[SQL buffer|buffers]] until the `go` command was executed.  The `go` command takes whatever was in the buffer and executes it through the current database connection.
 
 It is important to note that jsqsh _tries_ to be pretty smart about what you are doing, and does attempt to recognize if you in the middle of a comment or a quoted string and will not recognize commands or the statement terminator while within them, for example:
 
@@ -309,17 +311,17 @@ It is important to note that jsqsh _tries_ to be pretty smart about what you are
     2> go
     3> 
 
-the "go" will not execute the statement because you are currently inside of a string literal, similarly,
+the `go` will not execute the statement because you are currently inside of a string literal, similarly,
 
     1> select count(*) from sysibm.systables /*
     2> go
     3> 
 
-the "go" will not run because you are inside of a comment.
+the `go` will not run because you are inside of a comment.
 
 ### Editing the SQL Buffer
 
-While jsqsh supports command line editing (using the arrow keys to move around the current line or to recall previous lines), sometimes you want to edit the entire query that you are in the middle of entering.  For this you can use the jsqsh **\buf-edit** command to pull up the current buffer in an external editor:
+While jsqsh supports command line [[editing]] (using the arrow keys to move around the current line or to recall previous lines), sometimes you want to edit the entire query that you are in the middle of entering.  For this you can use the jsqsh [[\buf-edit|\buf_edit]] command to pull up the current buffer in an external editor:
 
     1> CREATE PROCEDURE P1 (IN V1 INT, OUT V2 INT)
     2>   LANGUAGE SQL
@@ -327,7 +329,7 @@ While jsqsh supports command line editing (using the arrow keys to move around t
     4>   SET V2 = V5 * 2;  -- Oops, "V5" isn't a valid variable
     5> \buf-edit
 
-The **\buf-edit** command figures out which editor to launch with your SQL by:
+The [[\buf-edit|\buf_edit]] command figures out which editor to launch with your SQL by:
 
 * It looks at the environment variable called **EDITOR**
 * It that isn't set, it looks at the environment variable **VISUAL**
@@ -345,16 +347,16 @@ At which point you can edit and even finish your statement and save and quit out
     4>   SET V2 = V1 * 2;  -- All better now
     5> 
 
-Because **\buf-edit** it is a bit of a handful to type, jsqsh comes in with two built-in aliases for the command called **vi** and **emacs**
+Because [[\buf-edit|\buf_edit]]  it is a bit of a handful to type, jsqsh comes in with two built-in [[aliases|\alias]] for the command called `vi` and `emacs`:
 
     1> select kount(*) from
     2> vi
 
-note that whether or not you use **vi** or **emacs** you are really calling **\buf-edit** and it is going through the steps described above to figure out which editor to launch!
+note that whether or not you use `vi` or `emacs` you are really calling [[\buf-edit|\buf_edit]] and it is going through the steps described above to figure out which editor to launch!
 
 ### Buffer history
 
-Every time a statement is executed via the **go** command or via the statement terminator, jsqsh saves that statement away, remembering the last 50 statements executes (by default).  You can view these previously executed statements using the **\history** command:
+Every time a statement is executed via the [[go|\go]] command or via the statement terminator, jsqsh saves that statement away, remembering the last 50 statements executes (by default).  You can view these previously executed statements using the [[\history]] command:
 
     1> \history
     (1) { call test_inout(?='scott is here') }
@@ -398,19 +400,21 @@ JSqsh's history syntax recall syntax is:
 * **!..**: Recalls the previously executed buffer. Additional dots may be provided to go further back
 * **!.**: Refers to the current SQL buffer (examples of where this is useful below)
 
+see [[buffers]] for more details.
+
 ### Buffer commands
 
 A number of jsqsh commands work with SQL buffers.  The following table provides a brief summary of these commands and how they interact with buffers.
 
 Command     | Description
 ----------- | ------------
-go          | Executes the statement in the current SQL buffer, then moves that buffer into the history list
-\buf-append | Copies the contents of one buffer onto the end of another buffer
-\buf-copy   | Copies the contents of one buffer over the contents of another buffer
-\buf-edit   | Pulls up the current buffer in an external editor
-\buf-load   | Reads a file into a buffer
-\history    | Displays the most recently executed buffers
-\reset      | Discards the current buffer
+[[go|\go]]          | Executes the statement in the current SQL buffer, then moves that buffer into the history list
+[[\buf-append|\buf_append]] | Copies the contents of one buffer onto the end of another buffer
+[[\buf-copy|\buf_copy]]   | Copies the contents of one buffer over the contents of another buffer
+[[\buf-edit|\buf_edit]]   | Pulls up the current buffer in an external editor
+[[\buf-load|\buf_load]]   | Reads a file into a buffer
+[[\history]]    | Displays the most recently executed buffers
+[[\reset]]      | Discards the current buffer
 
 Many of these commands take argument that is a form of the history recall syntax.  For example, to load a file into the current buffer, you can do:
 
@@ -423,7 +427,7 @@ or, if you wanted to copy the contents of that file to the last SQL buffer:
     1> \buf-load myquery.sql !-1
     1> 
 
-As usual, use `\help <command>` to get detailed help and examples on these commands.
+As usual, use [[\help command|Command Reference]] to get detailed help and examples on these commands.
 
 ### Command line editing
 
@@ -432,7 +436,7 @@ On supported platforms jsqsh provides the ability to edit the current line of te
 I won't cover much about JLine2 since you should read about it from the project web site, however there are a few things that you should be aware of:
 
 * The library will automatically read your [.inputrc](http://cnswww.cns.cwru.edu/php/chet/readline/readline.html#SEC9) file if it is present, so it **should** honor the style of editing that you have defined for your other shells.
-* You can change the editing mode from within jsqsh using the **editing_mode** variable:
+* You can change the editing mode from within jsqsh using the [[editing_mode]] variable:
 
     1> \set editing_mode=vi
 
@@ -448,14 +452,14 @@ When you establish a connection in jsqsh, you have started a _session_, for exam
     Password: *******
     [mydb2.mydomain.com][gray] 1> 
 
-I am now working in a session with the "db2" named connection.  However, jsqsh supports the ability to work with multiple concurrent sessions using the **-n** (or **--new-session**) flag to **\\connect**, like so:
+I am now working in a session with the "db2" named connection.  However, jsqsh supports the ability to work with multiple concurrent sessions using the **-n** (or **--new-session**) flag to [[\connect]], like so:
 
     1> \connect -n bigsql
     Password: *******
     Current session: 2 (jdbc:bigsql://mybigsql.mydomain.com:7052/default)
     [mybigsql.mydomain.com][gray] 1> 
    
-And you can view your currently active sessions with the **\\session** command:
+And you can view your currently active sessions with the [[\session]] command:
 
     [mybigsql.mydomain.com][gray] 1> \session
     +-----+----------+--------------------------------------------------+
@@ -465,12 +469,12 @@ And you can view your currently active sessions with the **\\session** command:
     | * 2 | gray     | jdbc:bigsql://mybigsql.mydomain.com:7052/default |
     +-----+----------+--------------------------------------------------+
 
-And you can switch between sessions using the **\\session** command as well
+And you can switch between sessions using the [[\session]] command as well
 
     [mybigsql.mydomain.com][gray] 1> \session 1
     Current session: 1 (jdbc:db2://mydb2.mydomain.com:51000/MYDB)
 
-and you can end a session (closing the connection) without quitting jsqsh with the **\\end** command:
+and you can end a session (closing the connection) without quitting jsqsh with the [[\end]] command:
 
     [mydb2.mydomain.com][gray] 1> \end
     Current session: 2 (jdbc:bigsql://mybigsql.mydomain.com:7052/default)
@@ -480,9 +484,9 @@ and you can end a session (closing the connection) without quitting jsqsh with t
 
 The [[Getting Started]] section covers in detail how to set up a _named connection_ in jsqsh, which is a process that, once complete, makes it trivial to connect to a data source, however it does not work well in all situations, for example if you wanted to write a script that can be run anywhere with jsqsh, you do not want to require that connections be pre-defined in order to run the script.
 
-JSqsh also allows connections to be established by providing all connection information directly via command line options--these are options that can be provided either when launching jsqsh or via the **\\connect** command.  Before I got into these command line options, though, it is important to understand how JDBC URL's work in jsqsh.
+JSqsh also allows connections to be established by providing all connection information directly via command line options--these are options that can be provided either when launching jsqsh or via the [[\connect]] command.  Before I got into these command line options, though, it is important to understand how JDBC URL's work in jsqsh.
 
-If you run the `\drivers` command, it will show a list of available JDBC drivers and their URL's:
+If you run the [[\drivers]] command, it will show a list of available JDBC drivers and their URL's:
 
     1> \drivers
     +-----------------------+----------+----------------------------------------------------+----------------------------------------------+
@@ -505,14 +509,14 @@ These variables need to be provided in order to establish a connection, and it i
 
 Short Option | Long Option  | Variable   | Description
 ------------ | ------------ | ---------- | ------------
-**-d**       | **--driver** | ${driver}  | The logical name of the JDBC driver to use
-**-S**       | **--server** | ${server}  | The hostname, ip address, or identifier for the server to connect to
-**-p**       | **--port**   | ${port}    | The that the server is listening on
-**-U**       | **--user**   | ${user}    | Provides the username to connect with. If not provided you will be prompted for it
-**-P**       | **--password** | ${password} | Provides the password to connect with. If not provided you will be prompted for it
-**-D**       | **--database** | ${db}     | Specifies the name of the database to connect to
-**-s**       | **--SID**      | ${SID}    | Specifies the SID to use (typically used for Oracle)
-**-w**       | **--domain**   | ${domain} | The authentication domain to use
+**-d**       | **--driver** | ${[[driver]]}  | The logical name of the JDBC driver to use
+**-S**       | **--server** | ${[[server]]}  | The hostname, ip address, or identifier for the server to connect to
+**-p**       | **--port**   | ${[[port]]}    | The that the server is listening on
+**-U**       | **--user**   | ${[[user]]}    | Provides the username to connect with. If not provided you will be prompted for it
+**-P**       | **--password** | ${[[password]]} | Provides the password to connect with. If not provided you will be prompted for it
+**-D**       | **--database** | ${[[db]]}     | Specifies the name of the database to connect to
+**-s**       | **--SID**      | ${[[SID]]}    | Specifies the SID to use (typically used for Oracle)
+**-w**       | **--domain**   | ${[[domain]]} | The authentication domain to use
 
 So, since the DB2 driver, needs the ${server}, ${port}, and ${db} to connect with, I can connect directly via the jsqsh command line with:
 
@@ -522,7 +526,7 @@ or, using long options:
 
     $ jsqsh --driver db2 --user gray --server mydb2.mydomain.com --port 51000 -database MYDB
 
-Similarly, you may also provide the same arguments to the `\connect` command when already at the jsqsh prompt:
+Similarly, you may also provide the same arguments to the [[\connect]] command when already at the jsqsh prompt:
 
     1> \connect -d db2 -U gray -S mydb2.mydomain.com -p 51000 -D MYDB
 
