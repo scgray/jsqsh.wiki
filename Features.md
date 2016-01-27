@@ -1,4 +1,4 @@
-This page provides an overview of the major features available in jsqsh. It is not a comprehensive list, though, so you are highly encouraged to spend some time reading through the builtin documentation that comes with jsqsh via the **\help** command.
+This page provides an overview of the major features available in jsqsh. It is not a comprehensive list, though, so you are highly encouraged to spend some time reading through the builtin documentation that comes with jsqsh via the [[\help]] command.
 
 **Table of contents**  
 * [[Line and query editing|Features#line-and-query-editing]]
@@ -14,13 +14,13 @@ This page provides an overview of the major features available in jsqsh. It is n
 JSqsh supports several major line editing via the [JLine](https://github.com/jline/jline2/wiki) library (it can utilize the [Java-Readline](http://java-readline.sourceforge.net/) library if you prefer). This library provides:
 
 * The ability to scroll forward and back through and edit previously entered lines
-* Built-in support for both **Emacs** and **Vi** key bindings
+* Built-in support for both **Emacs** and **Vi** key bindings (see [[readline]])
 * Configurable key bindings through the readline **$HOME/.inputrc** configuration file
 * Object name completion while entering SQL
 
 ## Editing query history
 
-Along with line-editing functionality, jsqsh allows you to recall and edit entire queries that you have previously executed. The **\history** command displays the list 50 queries (configurable) that you have executed.
+Along with line-editing functionality, jsqsh allows you to recall and edit entire queries that you have previously executed. The [[\history] command displays the list 50 queries (configurable) that you have executed.
 
     1> \history
      (1) select count(*) as 'Count' from $t
@@ -35,7 +35,7 @@ Along with line-editing functionality, jsqsh allows you to recall and edit entir
      (9) sp_who
     (10) select * from syscolumns
 
-You can then recall a previously executed statement using the **!_n_** where **_n_** is the history number of the command you wish to edit. You can edit the current you currently working on using your favorite editor using the **vi** or **emacs** command which will launch the editor defined in the **$EDITOR** environment variable to provide full screen query editing.
+You can then recall a previously executed statement using the **!_n_** where **_n_** is the history number of the command you wish to edit. You can edit the current you currently working on using your favorite editor using the `vi` or `emacs` command (see [[\buf-edit|\buf_edit]]) which will launch the editor defined in the **$EDITOR** environment variable to provide full screen query editing.
 
     1> !7
     1> select * from STATISTICS_SAMPLE_TYPE
@@ -72,7 +72,7 @@ Most command line database tools provided by database vendors provide relatively
     | \wrap       | Used internally for testing of jsqsh's word-wrapping facility.       |
     +-------------+----------------------------------------------------------------------+
 
-JSqsh provides extensive built-in help for every command.  To find out the command line arguments a command accepts, you can provide the **--help** flag:
+JSqsh provides extensive built-in help for every command.  To find out the command line arguments a command accepts, you can provide the **--help** (see [[options]]) flag:
 
     1> \connect --help
     Use: \connect [options] [named-connection]
@@ -96,7 +96,7 @@ JSqsh provides extensive built-in help for every command.  To find out the comma
        -x, --update               Update a named connection with the current settings
        -U, --user=user            Username utilized for connection
 
-Additionally, every command has detailed documentation that can be viewed using the **\help** command with the name of the command you want help with:
+Additionally, every command has detailed documentation that can be viewed using the [[\help]] command with the name of the command you want help with:
 
     1> \help connect
 
@@ -118,7 +118,7 @@ Additionally, every command has detailed documentation that can be viewed using 
 
 ## Aliasing
 
-Aliases are a way of creating alternative names for existing jsqsh commands. Aliases may even provide additional command line arguments for those commands. For example, if you wanted to use '?' instead of the '\help' command, you could do:
+Aliases are a way of creating alternative names for existing jsqsh commands. Aliases may even provide additional command line arguments for those commands. For example, if you wanted to use '?' instead of the [[\help]] command, you could use the [[\alias]] command like so:
 
     1> \alias ?='\help'
     1> ? alias
@@ -144,13 +144,15 @@ You may also redirect output to files using standard shell redirection nomenclat
     1> SELECT * FROM sysobjects
     2> go > sysobjects.dat 2>&1
 
+see [[redirection]] for more details.
+
 # Variables
 
 JSqsh supports variables in much the same way as a traditional shell.  They can be used both as values that you may refer to within your SQL, and they can be used to view or configure the behavior of jsqsh.
 
 ## Configuration variables
 
-Many aspects of jsqsh's behavior can be configured using variables.  The list of such variables can be displayed using **\help vars**:
+Many aspects of jsqsh's behavior can be configured using variables.  The list of such variables can be displayed using **\help vars** (online documentation is available in the [[Variables Reference]]:
 
     1> \help vars
     Available configuration variables. Use "\help <variable>" to display detailed help for a given variable
@@ -169,7 +171,7 @@ Many aspects of jsqsh's behavior can be configured using variables.  The list of
     | domain              | Windows domain used to establish connection               |
                                  ...
 
-So, for examples, to change the format that jsqsh uses to display TIMESTAMP data types you can change the **$fmt_datetime** variable using the **\set** command:
+So, for examples, to change the format that jsqsh uses to display TIMESTAMP data types you can change the $[[fmt_datetime]] variable using the [[\set]] command:
 
     1> select current_timestamp from dual;
     +-------------------------+
@@ -189,12 +191,12 @@ So, for examples, to change the format that jsqsh uses to display TIMESTAMP data
     +---------------------+
     1 row in results(first row: 0.2s; total: 0.2s)
 
-To display the value of a variable, you can use the **\echo** command with the variable name.  Note that variables may be used within any jsqsh command, in the same way that they could be used on a UNIX shell command line:
+To display the value of a variable, you can use the [[\echo]] command with the variable name.  Note that variables may be used within any jsqsh command, in the same way that they could be used on a UNIX shell command line:
 
     1> \echo $fmt_datetime
     MM/dd/yyyy HH:mm:ss
 
-The **\set** command with no argument will display all configuration variables, and every configuration value has built-in help for it as well:
+The [[\set]] command with no argument will display all configuration variables, and every configuration value has built-in help for it as well:
 
     1> \help fmt_datetime
     VARIABLE
@@ -214,7 +216,7 @@ The **\set** command with no argument will display all configuration variables, 
 
 ## Variables in queries
 
-If the **$expand** variable is set to **true** (it defaults to **false**) then queries that contain variable references will have them expanded prior to execution.  For example:
+If the $[[expand]] variable is set to `true` (it defaults to `false`) then queries that contain variable references will have them expanded prior to execution.  For example:
 
     1> \set expand=true
     1> \set t="sysobjects"
@@ -227,11 +229,11 @@ If the **$expand** variable is set to **true** (it defaults to **false**) then q
 
 # Display styles
 
-Ever get tired of wading through isql's messy output when dealing with very wide result sets? JSqsh currently supports multiple separate display styles: **perfect**, **pretty**, **graphical**, **json**, **isql**, **csv**, **vertical**, **tree** and **discard**. The display style is switchable at any time while running via the **$style** variable or by the **-m** flag to the **\go** command.
+Ever get tired of wading through isql's messy output when dealing with very wide result sets? JSqsh currently supports multiple separate display styles: `perfect`, `pretty`, `graphical`, `json`, `isql`, `csv`, `vertical`, `tree` and `discard`. The display style is switchable at any time while running via the [[style]] variable or by the **-m** flag to the [[\go]] command.
 
 ## Perfect
 
-The **perfect** is the default display style samples a number of rows of data (configurable) before display, and attempts to pack the columns as tightly together as possible to fit in the least screen space:
+The `perfect` is the default display style samples a number of rows of data (configurable) before display, and attempts to pack the columns as tightly together as possible to fit in the least screen space:
 
     :::text
     1> select DB_ID, OWNER, TBL_NAME from TBLS LIMIT 3
@@ -246,7 +248,7 @@ The **perfect** is the default display style samples a number of rows of data (c
 
 ## Pretty
 
-The **pretty** style is just like **perfect** except rows are not analyzed before display, so the columns will be roughly the width of the datatype that the columns are defined for. This mode does try to be nice and word wrap long strings so that the result set stands a better chance of fitting on the screen (see **\help maxlen**)
+The `pretty` style is just like `perfect` except rows are not analyzed before display, so the columns will be roughly the width of the datatype that the columns are defined for. This mode does try to be nice and word wrap long strings so that the result set stands a better chance of fitting on the screen (see [[maxlen]])
 
     1> select DB_ID, OWNER, TBL_NAME from TBLS LIMIT 3
     2> go -m pretty
@@ -260,7 +262,7 @@ The **pretty** style is just like **perfect** except rows are not analyzed befor
 
 ## Graphical
 
-The **graphical** display style displays each result set as a popup graphical table that supports sorting by clicking on the column headers of the table:
+The `graphical` display style displays each result set as a popup graphical table that supports sorting by clicking on the column headers of the table:
 
     1> select * from sysobjects
     2> go -m graphical
@@ -269,7 +271,7 @@ results in a window that looks like:
 
 ![Graphical format](https://sourceforge.net/p/jsqsh/wiki/Attachments/attachment/Query_results.jpg)
 
-In addition to the graphical table format shown here, every jsqsh command takes an option argument of **-g** or **--gui** that causes the text of that command to be displayed in a graphical window. For example, passing the flag to the **\help** command, like so:
+In addition to the graphical table format shown here, every jsqsh command takes an option argument of **-g** or **--gui** (see [[options]]) that causes the text of that command to be displayed in a graphical window. For example, passing the flag to the [[\help]] command, like so:
 
     1> \help --gui vars
 
@@ -279,7 +281,7 @@ results in:
 
 ## JSON
 
-The **json** display style, presents rows as an array of [JSON](http://www.json.org/) records.
+The `json` display style, presents rows as an array of [JSON](http://www.json.org/) records.
 
     1> select DB_ID, OWNER, TBL_NAME from TBLS LIMIT 3
     2> go -m json
@@ -303,7 +305,7 @@ The **json** display style, presents rows as an array of [JSON](http://www.json.
 
 ## Isql
 
-The **isql** display style is intended to mimic the output of Sybase or Microsoft SQL Server 'isql' commands:
+The `isql` display style is intended to mimic the output of Sybase or Microsoft SQL Server 'isql' commands:
 
     1> select DB_ID, OWNER, TBL_NAME from TBLS LIMIT 3
     2> go -m isql
@@ -325,7 +327,7 @@ The **isql** display style is intended to mimic the output of Sybase or Microsof
 
 ## CSV
 
-The **csv** output format presents ye-olde comma delimited values:
+The `csv` output format presents ye-olde comma delimited values:
 
     1> select DB_ID, OWNER, TBL_NAME from TBLS LIMIT 3
     2> go -m csv
@@ -336,7 +338,7 @@ The **csv** output format presents ye-olde comma delimited values:
 
 ## Vertical
 
-The **vertical** display style presents a simple set of name/value pairs:
+The `vertical` display style presents a simple set of name/value pairs:
 
     1> select DB_ID, OWNER, TBL_NAME from TBLS LIMIT 3
     2> go -m vertical
@@ -354,7 +356,7 @@ The **vertical** display style presents a simple set of name/value pairs:
 
 ## Tree
 
-The **tree** view is a graphical view that presents ordered data in a tree view so that you can drill down and sift through available information:
+The `tree` view is a graphical view that presents ordered data in a tree view so that you can drill down and sift through available information:
 
     1> select DB_ID, OWNER, TBL_NAME from TBLS order by DB_ID, OWNER, TBL_NAME
     2> go -m tree
@@ -365,7 +367,7 @@ Presents:
 
 ## Discard
 
-The **discard** display style displays no output, just the final row count and timing information about the query. This display style is intended to performance testing when you wish to exclude (as much as possible) the cost of displaying the output in your final query timing.
+The `discard` display style displays no output, just the final row count and timing information about the query. This display style is intended to performance testing when you wish to exclude (as much as possible) the cost of displaying the output in your final query timing.
 
 # DDL generation
 
@@ -373,7 +375,7 @@ Beyond just running queries against the database server, jsqsh has a number of c
 
 ## CREATE generation
 
-The **\create** command can be used to generate a table definition:
+The [[\create]] command can be used to generate a table definition:
 
     1> \create sysobjects
     CREATE TABLE sysobjects
@@ -405,11 +407,11 @@ The **\create** command can be used to generate a table definition:
         cache            smallint         NULL
     )
 
-Currently the *\create* command is limited to basic column definitions. Future versions of jsqsh will add support for RI related to the table as well (and possibly check constraints).
+Currently the [[\create]] command is limited to basic column definitions. Future versions of jsqsh will add support for RI related to the table as well (and possibly check constraints).
 
 ## INSERT generation
 
-The **\insert** command can be used to generate INSERT statements for populating tables:
+The [[\insert]] command can be used to generate INSERT statements for populating tables:
 
     1> select * from pubs2..authors
     2> \insert --batch-size=2 authors
@@ -420,11 +422,11 @@ The **\insert** command can be used to generate INSERT statements for populating
     INSERT INTO authors (au_id, au_lname, au_fname, ...) VALUES (...
     go
 
-In addition, using the **--target-session** argument to **\insert** the INSERT statements can directly executed against another connection being managed by jsqsh to provide a basic server-to-server table copy function.
+In addition, using the **--target-session** argument to [[\insert]] the INSERT statements can directly executed against another connection being managed by jsqsh to provide a basic server-to-server table copy function.
 
 ## SELECT generation
 
-The **\select** command can be used to generate SELECT statements based upon the definition of tables in the database. The command can generate WHERE clauses to join multiple tables based upon the RI between the tables or, optionally , by performing a "natural" join and joining columns of the same name and datatype.
+The [[\select]] command can be used to generate SELECT statements based upon the definition of tables in the database. The command can generate WHERE clauses to join multiple tables based upon the RI between the tables or, optionally , by performing a "natural" join and joining columns of the same name and datatype.
 
     1> \select --print titles titleauthor
     SELECT a.title_id,
@@ -448,8 +450,9 @@ The **\select** command can be used to generate SELECT statements based upon the
 
 Below is just a general list of other interesting features:
 
-* **Multiple active sessions**  You may have multiple connections open to multiple different servers simultaneously and easily switch between them. The output of one session can even be redirected into another session.
+* **Multiple active sessions**  You may have multiple connections open to multiple different servers simultaneously and easily switch between them. The output of one session can even be redirected into another session (see [[\session]]).
 * **Name connections** You can name connections, so that if you ever need to reconnect to a given server you can refer to the server as, say, "testdb" rather than providing all of the necessary connection information
 * **Tab completion** The tab key will attempt to complete the object name you are currently typing based upon the context of your SQL statement
-* **Batch SQL** The **\call** command allows you to prepare a statement containing "?" markers and execute it repeatedly utilizing values from a delimited file.
+* **Batch SQL** The [[\call]] command allows you to prepare a statement containing "?" markers and execute it repeatedly utilizing values from a delimited file.
+* **Stored procedure with return parameters** Jsqsh has special handling for calling stored procedures with output parameters, see [[storedprocs]] for details.
 * **Much more!** Please, please please. I spent a lot of time writing documentation. Use the **\help** command!!
