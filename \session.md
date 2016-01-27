@@ -1,3 +1,7 @@
+# \session
+
+Displays set of sessions or switches to another session.
+
 ## Synopsis
 
 `\session [session_id]`

@@ -1,3 +1,7 @@
+# \call
+
+Call a prepared statement
+
 ## Synopsis
 
 `\call [-f file] [-i] [arg ...]`
@@ -151,12 +155,12 @@ prefixes are:
    
 Argument  | Description
 ----------|------------------------------------
-S:*value* | Specifies a string value
-C:*value* | Specifies a character value
-Z:*value* | Specifies a boolean value
-D:*value* | Specifies a double value
-I:*value* | Specifies an integer value
-J:*value* | Specifies a long (64 bit integer) value
+S:*value*   | Specifies a string value
+C:*value*   | Specifies a character value
+Z:*value*   | Specifies a boolean value
+D:*value*   | Specifies a double value
+I:*value*   | Specifies an integer value
+J:*value*   | Specifies a long (64 bit integer) value
 R:        | (Oracle or DB2) Output a REFCURSOR 
 
 The `R:` argument acts as a place holder for dealing with Oracle or DB2

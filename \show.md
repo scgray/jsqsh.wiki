@@ -1,3 +1,7 @@
+# \show
+
+Show various database metadata
+
 ## Synopsis
 
 See **Sub-commands** for specific command details
@@ -58,7 +62,7 @@ and the following shows all tables that start with a "p" across all catalogs
    
     \show tables %.%.p%
 
-## Sub-commands
+## Sub-commands   
 
 ### \show attributes
 

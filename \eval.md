@@ -1,8 +1,12 @@
+# \eval
+
+Read and execute an input file full of SQL
+
 ## Synopsis
 
 `\eval filename`
               
-Description
+## Description
 
 The `\eval` command reads in and processes a file full of SQL in the context
 of the current session. That is, it treats the SQL and/or jsqsh commands 

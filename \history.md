@@ -1,3 +1,7 @@
+# \history
+
+Displays a history of SQL statements executed
+
 ## Synopsis
 
 `\history [-a]`
@@ -16,4 +20,5 @@ Displays a history of SQL statements executed.
 
 ## See also
 
-[[\buf-edit|\buf_edit]], [[\buf-copy|\buf_copy]], [[\buf-append|\buf_append]], [[\buf-load|\buf_load]], [[buffers]]
+[[\buf-edit|\buf_edit]], [[\buf-copy|\buf_copy]], [[\buf-append|\buf_append]], 
+[[\buf-load|\buf_load]], [[buffers]]

@@ -1,3 +1,7 @@
+# \create
+
+Generates a CREATE TABLE using table definitions
+
 ## Synopsis
 
 `\create [-p] table_name`

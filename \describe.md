@@ -1,3 +1,7 @@
+# \describe
+
+Displays a description of a database object
+
 ## Synopsis
 
 `\describe [-a] [[catalog.]schema-pattern.]object-pattern`

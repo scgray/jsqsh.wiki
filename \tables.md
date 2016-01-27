@@ -1,3 +1,7 @@
+# \tables
+
+Displays tables, views, synonyms, etc.
+
 ## Synopsis
 
 `\tables [--type type] [[[catalog.]schema-pattern.]object-pattern]`

@@ -1,3 +1,7 @@
+# \set
+
+Sets a variable or displays all variables.
+
 ## Synopsis
 
 `\set [[-x] [-l] name=value]`

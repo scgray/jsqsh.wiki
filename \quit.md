@@ -1,3 +1,7 @@
+# \quit
+
+Exits jsqsh
+
 ## Synopsis
 
 `\quit` or `quit`

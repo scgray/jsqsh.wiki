@@ -1,3 +1,7 @@
+# \insert
+
+Generates INSERT statements from a query
+
 ## Synopsis
 
 `\insert [options] table_name`

@@ -1,3 +1,7 @@
+# \procs
+
+Displays stored procedures
+
 ## Synopsis
 
 `\procs [[[catalog.]schema-pattern.]proc-pattern]`

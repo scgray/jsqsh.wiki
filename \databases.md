@@ -1,3 +1,7 @@
+# \databases
+
+Displays set of available databases (catalogs)
+
 ## Synopsis
 
 `\databases`

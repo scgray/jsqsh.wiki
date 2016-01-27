@@ -1,3 +1,7 @@
+# \tree
+
+Shows a tree view of all the tables
+
 ## Synopsis
 
 `\tree [--table-pattern=pat] [--schema-pattern=pat]`

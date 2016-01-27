@@ -1,3 +1,7 @@
+# \connect
+
+Establishes a connection to a database.
+
 ## Synopsis
 
 `\connect [options] [connection-name]`
@@ -57,7 +61,6 @@ or used by all drivers.
   to the provided database following connection to the server (in the JDBC 
   world the database context is known as the "catalog"). Not all drivers 
   support this behavior.
-                          
 
 ### --username=*user* (-U *user*)
 
@@ -69,12 +72,10 @@ or used by all drivers.
   Sets the ${password} property that will be used to authenticate with the 
   server.
                           
-
 ### --sid=*SID* (-s *SID*)
 
   Sets the `${SID}` property, and provides the Oracle SID that will be used 
   when connecting to Oracle.
-  
 
 ### --jdbc-url=*url* (-u *url*)
 
@@ -95,7 +96,6 @@ or used by all drivers.
   the windows domain to be utilized when establishing the connection. Not 
   all JDBC drivers support this functionality.
                        
-
 ### --prop=*name=value* (-O *name=value*)
 
   This option allows JDBC driver properties to be explicitly set prior to 

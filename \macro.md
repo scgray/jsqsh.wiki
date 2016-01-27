@@ -1,3 +1,7 @@
+# \macro
+
+Creates a velocimacro from the current buffer
+
 ## Synopsis
 
 `\macro`
@@ -22,9 +26,9 @@ We have defined a macro called #u() that takes the name of a database
 and expands to be  "use" command on that database (granted, this is a
 pretty worthless example, but you get the idea).
    
-For more details on velocity see 
+For more details on velocity, see 
 [velocimacros](http://velocity.apache.org/engine/releases/velocity-1.7/user-guide.html#Velocimacros)
-   
+ 
 ## Options
 
 None

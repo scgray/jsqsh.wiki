@@ -1,3 +1,7 @@
+# \end
+
+Ends the current session
+
 ## Synopsis
 
 `\end [next-session]`

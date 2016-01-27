@@ -1,3 +1,7 @@
+# \unset
+
+Removes a jsqsh variable.
+
 ## Synopsis
 
 `\unset var_name [var_name ...]`

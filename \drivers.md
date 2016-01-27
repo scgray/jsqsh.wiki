@@ -1,3 +1,7 @@
+# \drivers
+
+Displays a list of JDBC drivers known by jsqsh.
+
 ## Synopsis
 
 `\drivers`

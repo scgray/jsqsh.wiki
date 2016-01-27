@@ -1,3 +1,7 @@
+# \go
+
+Executes the contents of the current buffer
+
 ## Synopsis
 
 `\go [-i table] [-h] [-f] [-m style] [-n repeat] [-t sec]`
@@ -52,4 +56,4 @@ is also provided by a built-in alias of `go`.
 
 ## See also
 
-[[style]], [[header]], [[footer]]
+[[style]], [[header]], [[footer]], [[timer]]

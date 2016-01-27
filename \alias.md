@@ -1,3 +1,7 @@
+# \alias
+
+Creates an alias
+
 ## Synopsis
 
 `\alias [-G] [name=text]`

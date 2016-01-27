@@ -1,5 +1,7 @@
 # \buf-copy
 
+Copies the contents of one SQL buffer into another
+
 ## Synopsis
 
 `\buf-copy src-buf [dst-buf]`

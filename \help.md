@@ -1,6 +1,10 @@
+# \help
+
+Displays help for a jsqsh command
+
 ## Synopsis
 
-`\help [[topics|vars|commands] | item]`
+`\help [--raw] [[topics|vars|commands] | item]`
 
 ## Description
 
@@ -11,15 +15,35 @@ names lists a set of help items available within the category.
   
 ## Options
 
-Option    | Description
-----------|----------------------------------------------------------------
-topics    | Displays a list of overall topics about jsqsh
-vars      | Displays a list of variables that control jsqsh's behavior
-commands  | Displays a list of commands supported by jsqsh
-*item*    | The name of a specific help item (command, variable, or topic)
+### --raw (-r)
+
+Jsqsh documentation is stored internally in a simple markup format
+called "markdown".  The --raw flag causes the raw markdown to be
+displayed.
+
+### topics
+
+Displays a list of general help topics about jsqsh
+
+### vars
+
+Displays a list of all variables that control jsqsh's behavior
+
+### commands
+
+Displays a list of all jsqsh commands
+
+### *item*
+
+Given the name of a topic, variable, or command displays detailed 
+help for it.
   
 ## Command line option
 
 All jsqsh commands take a special command line option of `--help` or `-h`
 which will cause help to be displayed on the available command line
 options available for the command.
+
+## See also
+
+[[arguments]]

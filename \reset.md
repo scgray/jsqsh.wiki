@@ -1,3 +1,7 @@
+# \reset
+
+Clears the current SQL buffer of its contents.
+
 ## Synopsis
 
 `\reset`
@@ -16,4 +20,4 @@ None.
     1> select count(*) 
     2> from t1, t2, t3
     3> \reset
-    1> 
+    1>

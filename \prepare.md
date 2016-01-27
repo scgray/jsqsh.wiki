@@ -1,3 +1,7 @@
+# \prepare
+
+Display prepared query metadata
+
 ## Synopsis
 
 `\prepare`

@@ -1,3 +1,7 @@
+# \setup
+
+Simple guided setup for managing named connections
+
 ## Synopsis
 
 `\setup [connections | drivers]`
@@ -19,7 +23,6 @@ Jumps straight into the connection setup wizard
 ### drivers
 
 Jumps straight into the driver definition wizard
-
 
 ## See also
 

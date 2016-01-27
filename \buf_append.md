@@ -1,5 +1,7 @@
 # \buf-append
 
+Appends the contents of one SQL buffer into another
+
 ## Synopsis
 
 `\buf-append src-buf [dst-buf]`

@@ -8,6 +8,6 @@
   opened when jsqsh is asked to display in graphical mode. The default
   value is 600x400.
    
-## See also
+## SEE ALSO
 
 [[style]]

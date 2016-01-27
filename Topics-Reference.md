@@ -1,11 +1,14 @@
 This page contains general topics about jsqsh
 
-Topic                                      | Description
--------------------------------------------|------------------------------------------
-[[JSqsh aguments|JSqsh Arguments]]         | Detailed reference for jsqsh's command line options
-[[Command arguments]]                      | How jsqsh command arguments (e.g. `--foo=10`) work
-[[Command line editing|editing]]           | How to edit the current line of text
-[[SQL buffers|buffers]]                    | SQL editing buffers and command line history
-[[Command line redirection|redirection]]   | Redirecting output to files or other programs (pipes)
-[[Stored procedures|storedprocs]]          | Calling stored procedures with output parameters
-[[JSqsh and JNI]]                          | JSqsh's use of native (non-java) code
+Topic | Description
+--------|------------
+[[buffers]] | SQL buffers and how they are referenced.
+[[contributors]] | Individuals who have contributed to jsqsh
+[[editing]] | JSqsh line editing
+[[jni]] | Features provided by the jsqsh JNI layer
+[[jsqsh]] | JSqsh command line options
+[[license]] | Displays the jsqsh license
+[[options]] | Command line option processing
+[[redirection]] | Command line output redirection
+[[storedprocs]] | Calling stored procedures with JSqsh
+[[welcome]] | The jsqsh welcome message

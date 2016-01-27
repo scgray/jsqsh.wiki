@@ -1,3 +1,7 @@
+# \stack
+
+Display the stack trace of the most recently displayed error message
+
 ## Synopsis
 
 `\stack`

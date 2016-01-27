@@ -1,3 +1,7 @@
+# \select
+
+Generates a SELECT using table definitions
+
 ## Synopsis
 
 `\select [-p] [-n] table_name [table_name ...]`
