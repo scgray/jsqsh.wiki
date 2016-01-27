@@ -20,7 +20,7 @@ JSqsh supports several major line editing via the [JLine](https://github.com/jli
 
 ## Editing query history
 
-Along with line-editing functionality, jsqsh allows you to recall and edit entire queries that you have previously executed. The [[\history] command displays the list 50 queries (configurable) that you have executed.
+Along with line-editing functionality, jsqsh allows you to recall and edit entire queries that you have previously executed. The [[\history]] command displays the list 50 queries (configurable) that you have executed.
 
     1> \history
      (1) select count(*) as 'Count' from $t
@@ -115,6 +115,8 @@ Additionally, every command has detailed documentation that can be viewed using 
       a database connection (or whatever your chosen JDBC driver considers a
       connection).
     ...
+
+and online reference of all commands is available in the [[Command Reference]].
 
 ## Aliasing
 
