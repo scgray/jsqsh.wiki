@@ -371,6 +371,40 @@ Presents:
 
 The `discard` display style displays no output, just the final row count and timing information about the query. This display style is intended to performance testing when you wish to exclude (as much as possible) the cost of displaying the output in your final query timing.
 
+## Crosstab
+
+With jsqsh 2.3 and later you may ask jsqsh to produce a crosstab of your query using the `--crosstab` argument to the `\go` command. For example, given:
+
+        [null][me] 1> select * from x
+        [null][me] 2> go
+        +-------+-----------+----------+
+        | STATE | DAYOFWEEK |    SALES |
+        +-------+-----------+----------+
+        | NJ    | Mon       | 14.20000 |
+        | NJ    | Tue       | 11.40000 |
+        | NJ    | Wed       | 19.30000 |
+        | CA    | Mon       |  4.10000 |
+        | CA    | Tue       |  8.30000 |
+        | CA    | Wed       | 44.20000 |
+        | NJ    | Thu       | 17.10000 |
+        | AR    | Tue       |  4.30000 |
+        +-------+-----------+----------+
+
+A crosstab of day of week by state can be produced like so:
+
+        [null][me] 1> select * from x
+        [null][me] 2> go --crosstab dayofweek,state,sales
+        +-----------+---------+----------+----------+
+        | DAYOFWEEK |      AR |       CA |       NJ |
+        +-----------+---------+----------+----------+
+        | Mon       |  [NULL] |  4.10000 | 14.20000 |
+        | Tue       | 4.30000 |  8.30000 | 11.40000 |
+        | Wed       |  [NULL] | 44.20000 | 19.30000 |
+        | Thu       |  [NULL] |   [NULL] | 17.10000 |
+        +-----------+---------+----------+----------+
+
+For more details, see the [[\go]] command.
+
 # DDL generation
 
 Beyond just running queries against the database server, jsqsh has a number of commands to automatically generate SQL statements for you, to save a little typing.
