@@ -2,7 +2,7 @@ Most jsqsh commands are preceded with a backslash (`\`), however
 a number of commands come with built-in aliases for convenience 
 (see the **Alias(s)** column).  Most jsqsh command take additional
 command line arguments, for details on how command line arguments
-work within jsqsh see [[Command arguments|options]].
+work within jsqsh see [[options]].
 
 Command | Alias(s) | Description
 --------|----------|------------
@@ -23,11 +23,13 @@ Command | Alias(s) | Description
 [[\go]] | go | Executes the contents of the current buffer
 [[\help]] |  | Displays help for a jsqsh command
 [[\history]] |  | Displays a history of SQL statements executed
+[[\import]] |  | Imports command packages into jsqsh
 [[\insert]] |  | Generates INSERT statements from a query
 [[\macro]] |  | Creates a velocimacro from the current buffer
 [[\prepare]] |  | Display prepared query metadata
 [[\procs]] |  | Displays stored procedures
 [[\quit]] | quit | Exits jsqsh
+[[\read]] |  | Reads input from user into variables
 [[\reset]] |  | Clears the current SQL buffer of its contents.
 [[\select]] |  | Generates a SELECT using table definitions
 [[\session]] | \s | Displays set of sessions or switches to another session.

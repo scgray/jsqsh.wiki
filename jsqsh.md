@@ -26,6 +26,7 @@ jsqsh [options] [connection-name]
    -z, --setup                Enters jsqsh connection setup wizard
    -s, --sid=SID              Instance id (e.g. Oracle SID) to utilize
    -t, --topic=topic          Displays detailed help on specific topics
+   -V, --url-var=name=val     Set a driver URL variable. Can be used more than once
    -U, --user=user            Username utilized for connection
    -v, --var=name=value       Sets a jsqsh variable. This option may be repeated
    -W, --width=cols           Sets the display width of output
@@ -35,12 +36,12 @@ jsqsh [options] [connection-name]
 
 JSqsh (pronounced "jay-skwish") is a command line tool primarily intended
 for working with relational databases systems.  It provides all of the
-basic functionality such as entering and executing queries, display results
-in a variety of formats, as well as a number of advanced features, such
-as command line editing, history recall, piping of output to other commands,
-I/O redirection and much more. 
+basic functionality of any database query too, such as entering and executing
+queries, displaying results in a variety of formats, in addition to a number of
+advanced features, such as command line editing, history recall, piping of output
+to other commands, I/O redirection and much more.
 
-## Named connection setup
+## Setup wizard
 
 In the following sections, you will find a lot of options you may specify
 to connect to a server (username, password, host, port, driver, etc.). To
@@ -48,25 +49,30 @@ avoid having to provide all of these options, jsqsh allow you to define a
 named connection (or alias) for a set of connection properties and provides
 a wizard for creating named connections.
    
-### --setup (-S)
+The `--setup` command line option (or `-S`) starts jsqsh's connection setup
+wizard:
 
-Starts jsqsh's connection setup wizard. This will take you through a series of 
-steps to manage your named connections. One the connection wizard is complete 
-you can use a named connection either by providing the connection name to 
-jsqsh on startup:
+    $ jsqsh --setup
+
+this will take you through a series of steps to manage your named connections.
+Once the connection wizard is complete you can use a named connection either
+by providing the connection name to jsqsh on startup:
        
-    shell$ jsqsh mydb
-          
+    $ jsqsh mydb
+
 or you can provide the name to the jsqsh `\connect` command at the jsqsh prompt:
        
     1> \connect mydb
+
+Examples of working with the jsqsh setup Wizard may be found on the [jsqsh wiki
+page] (https://github.com/scgray/jsqsh/wiki/Getting-Started#connection-setup).
    
 ## Connection options
 
-The following options are all options available on the jsqsh command line
-as well as to its `\connect` command, which may issue from the jsqsh prompt.
-The presence of any of these options on the command line will cause jsqsh 
-to automatically attempt to connect using the information provided, as 
+The following options are all available on the jsqsh command line as well as
+to its `\connect` command (see [[\connect]]), which may issue from the jsqsh
+prompt. The presence of any of these options on the command line will cause
+jsqsh to automatically attempt to connect using the information provided, as
 if you had executed the `\connect` command.
    
 In the help description below, you will see references to variables like
@@ -80,9 +86,10 @@ command `\drivers`, like so:
     +-----------------+-------------+--------------------------------
     | * MySQL         | mysql       | jdbc:mysql://${server}:${port} 
    
-The option may set one of these variables. Not all variables are meaningful
-or used by all drivers.
-   
+The option may set one of these variables and will be mentioned in the help
+text below.  For example, the `--server` option sets the `${server}` variable
+in the JDBC URL.
+
 ### --driver=*driver* (-d *driver*)
 
 The name of the jsqsh driver definition that will be used for the connection 
@@ -90,8 +97,8 @@ The name of the jsqsh driver definition that will be used for the connection
               
 ### --server=*server* (-S *server*)
 
-Sets the `${server}` variable, which typically specifies the server name to which 
-you wish to connect.
+Sets the `${server}` JDBC URL variable, which typically specifies the server
+name to which you wish to connect.
                          
 ### --port=*port* (-p *port*)
 
@@ -152,6 +159,29 @@ connecting, and may be listed more than once. For example:
 The set of properties that are available are specific to a given JDBC 
 driver, so you'll need to consult the documentation for your driver for 
 details.
+
+### --url-var=*name=value* (-V *name=value*)
+
+  Allows a JDBC URL variable to be set by name. For certain variables, explicit
+  command line options are available to set a variable, for example ${db} can
+  be set with the `--database` (`-D`) option, other variables may not have an
+  available command line option so the `--url-var` option may be the only way of
+  setting it. For example, given a driver called `mydriver` with the following
+  URL:
+
+        jdbc:mydriver:${db};sessionTimeout=$(timeout}
+
+  you could connect using:
+
+        jsqsh --driver mydriver --database mydb --url-var timeout=10
+
+  or even:
+
+        jsqsh --driver mydriver --url-var db=mydb --url-var timeout=10
+
+  or, if you prefer the short form:
+
+        jsqsh -d mydriver -V db=mydb -V timeout=10
                           
 ### connection-name 
 
@@ -167,7 +197,7 @@ The following command line options are supported by jsqsh.
 ### --config-dir=*dir* (-C *dir*)
 
 The `--config-dir` option can be used to specify a directory containing
-jsqsh configuration files (see START UP, above). This directory will
+jsqsh configuration files (see START UP, below). This directory will
 be processed in addition (and following) `$HOME/.jsqsh`.  This option
 may be provided more than once if you wish to read multiple configuration
 directories.
@@ -181,7 +211,19 @@ All such debugging messages will be issued to stdout of jsqsh
 
 Causes all input to be echoed to the screen. This is particularly useful
 with the `--input-file` (`-i`) option, if you wish to see the supplied
-input along with the output of the commands.
+input along with the output of the commands. For example:
+
+    $ cat query.sql
+    select count(*) from foo;
+    $ jsqsh -e -i query.sql mydb
+    select count(*) from foo;
+    +----+----+
+    | c1 | c2 |
+    +----+----+
+    |  1 |  a |
+    +----+----+
+    1 rows in results(first row: 0.191s; total: 0.194s)
+    $
 
 ### --help (-h)
 
@@ -223,7 +265,7 @@ considered non-interactive, and the following functionality is disabled:
 When input is read from stdin, however, jsqsh cannot detect if the 
 input is actual user input or is redirected input from a file, like so:
        
-    jsqsh < input.sql
+    $ jsqsh < input.sql
            
 so the `--non-interactive` flag may be used to force non-interactive behavior 
 when it isn't desirable.
@@ -246,10 +288,13 @@ once if you wish to load multiple driver definition files.
 ### --exit=*exit-value* (-X *exit-value*)
 
 The `--exit` flag determines how jsqsh computes its final exit status. The
-default is "total", in which the final exit code is the total number of
-failures seen during the session.  A value of "last" indicates that the
-the exit status should be that of the last executed command (an explicit
-`\quit` command is excluded from consideration).
+*exit-value* may be one of the following:
+
+* *total* (default)
+  The final exit code is the total number of failures seen during the session.
+* *last*
+   Indicates that the the exit status should be that of the last executed
+   command (an explicit `\quit` command is excluded from consideration).
 
 ### --setup
 
@@ -271,10 +316,10 @@ The `--var` (`-v`) option may be used to explicitly set or define a
 jsqsh variable. For example, if you wish to enable variable expansion
 during SQL execution you can do any one of the following:
           
-    jsqsh --var expand=true
-    jsqsh --var=expand=true
-    jsqsh -vexpand=true
-    jsqsh -v expand=true
+    $ jsqsh --var expand=true
+    $ jsqsh --var=expand=true
+    $ jsqsh -vexpand=true
+    $ jsqsh -v expand=true
     
 This option may be provided more than once to set multiple variables.
 
@@ -303,10 +348,12 @@ Upon startup, jsqsh performs the following activities:
    (see below) are processed in the same fashion as steps #2-#4.
 6. Any additional driver definition files specified with `--drivers` (`-R`)
    (see below) are loaded.
-7. If any connection options were provided (see **Connection options*, below)
+7. Any extension definitions located in `$JSQSH_HOME/extensions` or 
+   `$HOME/.jsqsh/extensions` are imported and loaded, if necessary.
+8. If any connection options were provided (see **Connection options*, below)
    an attempt is made to connect with the driver. If this fails, jsqsh
    exits.
-8. The jsqsh prompt is presented (in interactive mode) or input is processed
+9. The jsqsh prompt is presented (in interactive mode) or input is processed
    if `--input-file` (`-i`) was provided.  
 
 ## See also

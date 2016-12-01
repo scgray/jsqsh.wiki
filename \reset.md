@@ -9,7 +9,9 @@ Clears the current SQL buffer of its contents.
 ## Description
 
 Adds the current SQL command buffer to the list of historical
-buffers (viewable with \history) and creates a fresh buffer.
+buffers (viewable with \history) and creates a fresh buffer. This
+command is typicallyl used when you are working on a query and decide
+to discard it or to save it away so you can resume editing it later.
            
 ## Options
 

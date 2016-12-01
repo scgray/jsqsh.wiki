@@ -14,15 +14,24 @@ the receiving buffer.
               
 History buffers may be referenced using the special reference
 notation `!..`, where each dot indicates how far back in
-history (`!.` is the current buffer `!..` the previous, and
-so on).  Or with the special reference notation `!N` where 
-**N** refers to the **N**th historical buffer.
+history (`!.` is the current buffer `!..` the previous, and so on).
+Or with the special reference notation `!N` where **N** refers to 
+the **N**th historical buffer.
               
 For example:
               
-    \buf-copy !5 !.
-                
-copies the SQL you ran 5 queries ago, to the current buffer.
+    1> \history
+    (1) select * from x
+    (2) select * from y
+    (3) select * from z
+    1> select count(*) from
+    2> \buf-copy !2
+    1> select * from y
+    2> 
+
+The current buffer (containing `select count(*) from`) is replaced
+with the contents of history buffer #2 (`select * from y`) and the
+prompt is left following that statement.
            
 ## Options
 
@@ -37,4 +46,4 @@ this default to `!.`.
 
 ## See also
 
-[[buffers]]
+[[buffers]], [[\history]]

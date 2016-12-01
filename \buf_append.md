@@ -12,17 +12,18 @@ The `\buf-append` command is utilized to append the contents of one
 SQL buffer into another SQL buffer.
                   
 History buffers may be referenced using the special reference
-notation `!..`, where each dot indicates how far back in
-history (`!.` is the current buffer `!..` the previous, and
-so on).  Or with the special reference notation `!N` where 
-**N** refers to the **N**th historical buffer.
+notation starting with `!`, for example `!!` indicates the previous
+buffer. This syntax is covered under the help topic [[buffers]].
                   
 For example:
                   
     \buf-append !5 !.
                     
-appends the SQL you ran 5 queries ago to the current buffer.
-               
+appends the contents of history buffer #5 into the current SQL
+buffer. This could also have been expressed as:
+
+    \buf-append !5
+
 ## Options
 
 ### src-buf

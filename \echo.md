@@ -14,7 +14,15 @@ Echos the string(s) to standard out.
 
 ### --no-newline (-n)
 
-Disables the output of a newline character at the end of the output
+Disables the output of a newline character at the end of the output. For
+example, given a script containing:
+
+    \echo -n hel
+    \echo lo
+
+the final output would be:
+
+    hello
 
 ## Examples
 

@@ -36,8 +36,8 @@ or used by all drivers.
 
 ### --setup (-e)
 
-  Enters the connection setup wizard. This allow you to easily define named 
-  connections, so that only the connection name needs to be provided to 
+  Enters the connection setup wizard. This allow you to easily define named
+  connections, so that only the connection name needs to be provided to
   establish a connection.
 
 ### --driver=*driver* (-d *driver*)
@@ -48,7 +48,7 @@ or used by all drivers.
 ### --server=*server* (-S *server*)
   
   Sets the value of `${server}`
-                         
+
 ###  --port=*port* (-p *port*)
 
   Sets the `${port}` property. This typically defines the listening port 
@@ -106,7 +106,30 @@ or used by all drivers.
   The set of properties that are available are specific to a given JDBC 
   driver, so you'll need to consult the documentation for your driver for 
   details.
-                      
+
+### --url-var=*name=value* (-V *name=value*)
+
+  Allows a JDBC URL variable to be set by name. For certain variables explicit
+  command line options are available to set a variable, for example ${db} can
+  be set with the `--database` (`-D`) option, other variables may no available
+  command line option to represent the variable and this option may be used
+  to set it.  For example, given a driver called `mydriver` with the following
+  URL:
+
+        jdbc:mydriver:${db};sessionTimeout=$(timeout}
+
+  you could connect using:
+
+        \connect --driver mydriver --database mydb --url-var timeout=10
+
+  or even:
+
+        \connect --driver mydriver --url-var db=mydb --url-var timeout=10
+
+  or, if you prefer the short form:
+
+        \connect -d mydriver -V db=mydb -V timeout=10
+
 ### --new-session (-n)
 
   Create a new session for this connect without closing the connection 
@@ -124,11 +147,14 @@ or used by all drivers.
 
 Because many options may be required to establish a connection, it can be
 quite tedious to provide these options each and every time you connect,
-so jsqsh provides a mechanism by which you can establish a name for a given
-set of connection properties and then use this name instead of providing
-all of the connection properties.
-   
-See **Named connections**, below, for details.
+so jsqsh provides the ability to establish a logical name for a given set
+of connection properties, and then use this name instead of providing
+all of the connection properties. Such named connections can be created
+and managed via the Connection Setup Wizard (using the [[\setup]] command)
+or more manually via the following options.  
+
+The **NAMED CONNECTIONS** section, below, provides examples of using these
+options.
    
 ### --list (-l)
   Lists all available logical connection names. See **Named connections**

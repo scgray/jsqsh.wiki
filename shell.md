@@ -10,7 +10,7 @@
    
   * Executing a pipe (e.g. **go | more**)
   * Utilizing a back-tick (e.g. **\echo \`echo hi\`**)
-  * Running external editors (e.g. by **\buf-edit**)
+  * Running external editors (e.g. by **\buf-edit**).
    
 The variable must contain the name of the shell, plus a comma-delimited
   list of arguments to pass to the shell. A special argument of `?` must

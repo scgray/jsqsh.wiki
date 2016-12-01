@@ -32,9 +32,9 @@
     library is very similar in functionality to GNU Readline. Documentation 
     for configuring is available from:  
     http://linux.die.net/man/5/editrc
-  * `getline` - Getline is used primarily on Windows and provides basic
+  * `getline` - Getline is used primarily on Windows and provides basic 
     command line editing, but no completion functionality.
-  * `purejava` - This is the most basic interface and provides no editing
+  * `purejava` - This is the most basic interface and provides no editing 
     or completion functionality.
    
 Although it is not possible to change the readline library at run-time,

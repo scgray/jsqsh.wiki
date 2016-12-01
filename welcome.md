@@ -10,10 +10,17 @@ should be aware of:
 * drivers.xml  
   JSqsh comes pre-defined to understand how to use
   a fixed number of JDBC drivers, however this file may be
-  used to teach it how to recognize other JDBC drivers. The
-  file is pretty well commented, so hopefully it is enough
-  to get you started.
-               
+  used to teach it how to recognize other JDBC drivers. Typically
+  you should not need to exit this file directly, but can
+  edit it with via the jsqsh driver setup wizard, accessed
+  via the `--setup` option when you run jsqsh.
+
+* connections.xml  
+  The `connections.xml` file defines connections to specific
+  JDBC sources. You should not need to directly edit this
+  configuration file, but should instead use the jsqsh setup
+  wizard, access via the `--setup` option when you run jsqsh.
+
 * sqshrc  
   Everything contained in this file is executed just
   as if you had typed commands at the sqsh prompt and is 

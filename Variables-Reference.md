@@ -7,6 +7,7 @@ Variable | Description
 --------|------------
 [[IFS]] | null
 [[SID]] | Oracle instance to which connection is established
+[[auto_pager]] | Controls automatically paged command output
 [[autocommit]] | Contains the connection's current auto-commit status
 [[binstr_fmt]] | Changes the manner in which binary values are displayed
 [[build_date]] | The jsqsh build date
