@@ -262,6 +262,42 @@ The `pretty` style is just like `perfect` except rows are not analyzed before di
     |                 81 | gray                        | dist_inventory_fact             |   
     +--------------------+-----------------------------+---------------------------------+
 
+## Tight
+
+Tight is identical to `pretty` (meaning it attempts to minimize the space required to display the results), except that it drops out outside border for a slightly tighter display:
+
+    [null][me] 1> select * from x
+    [null][me] 2> go -m tight
+
+    STATE | DAYOFWEEK |    SALES
+    ------+-----------+---------
+    NJ    | Mon       | 14.20000
+    NJ    | Tue       | 11.40000
+    NJ    | Wed       | 19.30000
+    CA    | Mon       |  4.10000
+    CA    | Tue       |  8.30000
+    CA    | Wed       | 44.20000
+    NJ    | Thu       | 17.10000
+    AR    | Tue       |  4.30000
+
+## Simple
+
+Simple is the same as `pretty` except that it drops the outer border as well:
+
+    [null][me] 1> select * from x
+    [null][me] 2> go -m simple
+
+    STATE | DAYOFWEEK  |                  SALES
+    ------+------------+-----------------------
+    NJ    | Mon        |               14.20000
+    NJ    | Tue        |               11.40000
+    NJ    | Wed        |               19.30000
+    CA    | Mon        |                4.10000
+    CA    | Tue        |                8.30000
+    CA    | Wed        |               44.20000
+    NJ    | Thu        |               17.10000
+    AR    | Tue        |                4.30000 
+
 ## Graphical
 
 The `graphical` display style displays each result set as a popup graphical table that supports sorting by clicking on the column headers of the table:
