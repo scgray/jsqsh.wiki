@@ -16,3 +16,4 @@
   * `vi-insert` - The vi key set, starting out in insertion mode
   * `vi-move` - The vi key set, starting out in move/command mode
   * `emacs` - The emacs key set, starting out in insertion mode
+

@@ -6,13 +6,16 @@ or view various aspects of jsqsh's behavior.
 Variable | Description
 --------|------------
 [[IFS]] | null
-[[SID]] | Oracle instance to which connection is established
 [[auto_pager]] | Controls automatically paged command output
 [[autocommit]] | Contains the connection's current auto-commit status
 [[binstr_fmt]] | Changes the manner in which binary values are displayed
 [[build_date]] | The jsqsh build date
 [[classpath]] | Defines JDBC driver locations
 [[connected]] | Indicates whether or not the current session is connected
+[[csv_delimiter]] | Delimiter to be used by the 'csv' rendering style
+[[csv_null]] | Controls how NULL values are display by the 'csv' display style
+[[csv_quote]] | The quoting character to be used during 'csv' display style
+[[csv_quote_esc]] | Controls how quotes are escaped by 'csv' display style
 [[database]] | Contains the connection's current database
 [[dflt_autocommit]] | Controls the autocommit setting for new connections
 [[dflt_database]] | Controls the default database for new connections

@@ -21,4 +21,5 @@
   be displayed.
    
 ## See also
-  [[\go]]
+  [[\go|go]]
+

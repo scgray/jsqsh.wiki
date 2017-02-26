@@ -35,4 +35,5 @@
    
 ## See also
 
-  [[\go]], [[\unset]]
+  [[\go|go]], [[\unset|unset]]
+

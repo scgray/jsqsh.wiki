@@ -18,3 +18,4 @@
 ## See also
 
   [[fmt_date]], [[precision]], [[scale]]
+

@@ -88,3 +88,4 @@ setting aside a result set for later reference while you continue to work.
 ### --help (-h)
 
 Displays a description how to execute the command.
+

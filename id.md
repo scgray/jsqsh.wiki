@@ -9,4 +9,5 @@
    
 ## See also
 
-   [[prompt]], [[\session]]
+   [[prompt]], [[\session|session]]
+

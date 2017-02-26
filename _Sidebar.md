@@ -10,4 +10,4 @@
 &nbsp;&nbsp;&nbsp;[[Commands|Command Reference]]  
 &nbsp;&nbsp;&nbsp;[[Variables|Variables Reference]]   
 [[Tips and Tricks]]  
-[[Change History]]  
+[Change History](https://github.com/scgray/jsqsh/blob/jsqsh-2.3/ChangeLog.md)  

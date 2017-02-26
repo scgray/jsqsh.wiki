@@ -11,4 +11,5 @@
    
 ## See also
 
-   [[\connect]], [[dflt_autocommit]]
+   [[\connect|connect]], [[dflt_autocommit]]
+

@@ -24,7 +24,6 @@ jsqsh [options] [connection-name]
    -r, --readline=method      Readline method (readline,editline,getline,jline,purejava)
    -S, --server=server        Name of the database server to connect to
    -z, --setup                Enters jsqsh connection setup wizard
-   -s, --sid=SID              Instance id (e.g. Oracle SID) to utilize
    -t, --topic=topic          Displays detailed help on specific topics
    -V, --url-var=name=val     Set a driver URL variable. Can be used more than once
    -U, --user=user            Username utilized for connection
@@ -70,7 +69,7 @@ page] (https://github.com/scgray/jsqsh/wiki/Getting-Started#connection-setup).
 ## Connection options
 
 The following options are all available on the jsqsh command line as well as
-to its `\connect` command (see [[\connect]]), which may issue from the jsqsh
+to its `\connect` command (see [[\connect|connect]]), which may issue from the jsqsh
 prompt. The presence of any of these options on the command line will cause
 jsqsh to automatically attempt to connect using the information provided, as
 if you had executed the `\connect` command.
@@ -124,11 +123,6 @@ utilized to connect to the database.
 
 Sets the `${password}` property that will be used to authenticate with 
 the server.
-
-### --sid=*SID* (-s *SID*)
-
-Sets the `${SID}` property, and provides the Oracle SID that will be used 
-when connecting to Oracle.
 
 ### --jdbc-url=*url* (-u *url*)
 
@@ -343,7 +337,7 @@ Upon startup, jsqsh performs the following activities:
    jsqsh command or directive, and is typically used to set default
    configuration variables, classpath settings, aliases, etc.
 4. If `$HOME/.jsqsh/history.xml` is present it is loaded. This file contains
-   your previous query execution history (see [[\history]]).
+   your previous query execution history (see [[\history|history]]).
 5. Any additional configuration directories specified with `--config-dir` (`-C`)
    (see below) are processed in the same fashion as steps #2-#4.
 6. Any additional driver definition files specified with `--drivers` (`-R`)
@@ -358,4 +352,5 @@ Upon startup, jsqsh performs the following activities:
 
 ## See also
 
-[[\connect]], [[\drivers]]
+[[\connect|connect]], [[\drivers|drivers]]
+

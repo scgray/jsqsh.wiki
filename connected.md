@@ -10,4 +10,5 @@
    
 ## See also
 
-   [[prompt]], [[\connect]]
+   [[prompt]], [[\connect|connect]]
+

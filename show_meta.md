@@ -10,4 +10,5 @@
   issues with result handling in their applications.
    
 ## See also
-  [[\go]]
+  [[\go|go]]
+

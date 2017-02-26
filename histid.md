@@ -11,4 +11,5 @@
    
 ## See also
 
-  [[buffers]], [[prompt]], [[\history]]
+  [[buffers]], [[prompt]], [[\history|history]]
+

@@ -5,7 +5,7 @@ you to move around and edit the current line you are typing at, as well
 as to scroll backwards and forwards through previous lines of text
 that you have typed in.  Note that this is different from recalling
 and editing entire statements: for that, please see the `\help` for 
-[[buffers]], [[\history]], and [[\buf-edit|\buf_edit]].
+[[buffers]], [[\history|history]], and [[\buf-edit|\buf_edit|buf-edit|\buf_edit]].
 
 ## Choosing a line editor
 
@@ -55,3 +55,4 @@ The JSqsh startup script will automaticallyl detect and utilize
 java-readline if it is installed on your system on a debian based
 linux distribution (e.g. Debian, Ubuntu, Mint, etc.).  If these are found, 
 then readline support will be enabled.
+

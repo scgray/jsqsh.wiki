@@ -16,7 +16,7 @@ Command | Alias(s) | Description
 [[\create]] |  | Generates a CREATE TABLE using table definitions
 [[\databases]] | \dbs | Displays set of available databases (catalogs)
 [[\describe]] |  | Displays a description of a database object
-[[\drivers]] |  | Displays a list of JDBC drivers known by jsqsh.
+[[\drivers]] |  | Lists available JDBC driver definitions
 [[\echo]] |  | Displays a line of text.
 [[\end]] |  | Ends the current session
 [[\eval]] | :e | Read and execute an input file full of SQL

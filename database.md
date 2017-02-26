@@ -12,4 +12,5 @@
    
 ## See also
 
-   [[\connect]], [[dflt_database]]
+   [[\connect|connect]], [[dflt_database]]
+

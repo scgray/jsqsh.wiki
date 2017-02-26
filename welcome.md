@@ -31,3 +31,4 @@ JSqsh is intended to be self-documenting. If you would like
 to see this information again, then type '\help welcome' at 
 the jsqsh prompt, or run '\help' to see a list of all help
 topics that are available.
+

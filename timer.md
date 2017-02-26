@@ -9,4 +9,5 @@
   than 5 seconds to complete.
    
 ## See also
-  [[\go]]
+  [[\go|go]]
+

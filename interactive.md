@@ -6,3 +6,4 @@
 
    The read-only `${interactive}` variable will contain "true" if the current
    session is interactive, or "false" otherwise.
+

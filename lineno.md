@@ -11,4 +11,5 @@
    
 ## See also
 
-  [[\reset]]
+  [[\reset|reset]]
+

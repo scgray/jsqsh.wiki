@@ -122,3 +122,4 @@ or
 In the first case, the semicolon causes the execution of the SQL
 and in the second, the `go` executed in the context of session #2
 causes the execution.
+

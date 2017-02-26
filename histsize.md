@@ -16,4 +16,5 @@
    
 ## See also
 
-  [[buffers]], [[\history]]
+  [[buffers]], [[\history|history]]
+

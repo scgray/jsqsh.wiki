@@ -32,4 +32,5 @@ The variable must contain the name of the shell, plus a comma-delimited
       
 ## See also
 
-  [[\buf-edit|\buf_edit]]
+  [[\buf-edit|\buf_edit|buf-edit|\buf_edit]]
+

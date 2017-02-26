@@ -11,4 +11,5 @@
    
 ## See also
 
-   [[\help]]
+   [[\help|help]]
+
