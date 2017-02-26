@@ -1,7 +1,3 @@
-# \echo
-
-Displays a line of text.
-
 ## Synopsis
 
 `\echo [-n] [string] [...]`
