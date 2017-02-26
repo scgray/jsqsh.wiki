@@ -1,6 +1,6 @@
 ## Main Menu
 [[Home]]  
-[[What's New?]]  
+[What's New?](https://github.com/scgray/jsqsh/releases/tag/jsqsh-2.3)  
 [[Features]]  
 [[Installing]]  
 [[Getting Started]]  
