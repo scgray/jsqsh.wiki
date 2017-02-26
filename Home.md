@@ -8,8 +8,8 @@ Jsqsh attempts to re-create the most frequently used features found in sqsh but,
 
 ![Awesome Screenshot](https://cloud.githubusercontent.com/assets/1461324/4958665/1ba4fc86-66b1-11e4-95b5-9a53cd7f47c8.jpg)
 
-# Version 2.2 Released!
+# Version 2.3 Released!
 
-Version 2.2 is now available.  Find details here:
+Version 2.3 is now available.  Find details here:
 
-https://github.com/scgray/jsqsh/releases/tag/jsqsh-2.2
+https://github.com/scgray/jsqsh/releases/tag/jsqsh-2.3
