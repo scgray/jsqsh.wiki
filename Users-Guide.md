@@ -106,7 +106,7 @@ will pop up a window containing the output:
 
 ### Command aliases
 
-Sometimes the command names in jsqsh can be rather verbose (like [[\buf-edit|buf_edit]]) or typing the backslash character can be anger some people.  To alleviate the such anxieties, jsqsh allows an [[alias|\alias]] to be established for a given command.  For example:
+Sometimes the command names in jsqsh can be rather verbose (like [[\buf-edit|buf_edit]]) or typing the backslash character can be anger some people.  To alleviate the such anxieties, jsqsh allows an [[alias|alias]] to be established for a given command.  For example:
 
     1> \alias sayonara=\quit
 
@@ -150,7 +150,7 @@ For example, if you want to run a query and send its output to a file, rather th
     1> select * from sysibm.systables
     2> go -m csv > systables.csv
 
-The [[go|\go]] command will execute the select select, the `-m csv` option to "go" will cause the output to be rendered in comma separated value format, and the `> systables.csv` will send all output to a file called **systables.csv**.
+The [[go]] command will execute the select select, the `-m csv` option to "go" will cause the output to be rendered in comma separated value format, and the `> systables.csv` will send all output to a file called **systables.csv**.
 
 As with a unix shell, all programs send most of their output to stdout ("standard output", the "normal" place to send output), and errors go to stderr (the "error output"), so if you did the above but, say, your SQL contained syntax errors you'd see:
 
@@ -347,7 +347,7 @@ At which point you can edit and even finish your statement and save and quit out
     4>   SET V2 = V1 * 2;  -- All better now
     5> 
 
-Because [[\buf-edit|buf_edit]]  it is a bit of a handful to type, jsqsh comes in with two built-in [[aliases|\alias]] for the command called `vi` and `emacs`:
+Because [[\buf-edit|buf_edit]]  it is a bit of a handful to type, jsqsh comes in with two built-in [[aliases|alias]] for the command called `vi` and `emacs`:
 
     1> select kount(*) from
     2> vi
@@ -356,7 +356,7 @@ note that whether or not you use `vi` or `emacs` you are really calling [[\buf-e
 
 ### Buffer history
 
-Every time a statement is executed via the [[go|\go]] command or via the statement terminator, jsqsh saves that statement away, remembering the last 50 statements executes (by default).  You can view these previously executed statements using the [[\history|history]] command:
+Every time a statement is executed via the [[go]] command or via the statement terminator, jsqsh saves that statement away, remembering the last 50 statements executes (by default).  You can view these previously executed statements using the [[\history|history]] command:
 
     1> \history
     (1) { call test_inout(?='scott is here') }
