@@ -1,4 +1,4 @@
-This page provides an overview of the major features available in jsqsh. It is not a comprehensive list, though, so you are highly encouraged to spend some time reading through the builtin documentation that comes with jsqsh via the [[\help]] command.
+This page provides an overview of the major features available in jsqsh. It is not a comprehensive list, though, so you are highly encouraged to spend some time reading through the builtin documentation that comes with jsqsh via the [[\help|help]] command.
 
 **Table of contents**  
 * [[Line and query editing|Features#line-and-query-editing]]
@@ -20,7 +20,7 @@ JSqsh supports several major line editing via the [JLine](https://github.com/jli
 
 ## Editing query history
 
-Along with line-editing functionality, jsqsh allows you to recall and edit entire queries that you have previously executed. The [[\history]] command displays the list 50 queries (configurable) that you have executed.
+Along with line-editing functionality, jsqsh allows you to recall and edit entire queries that you have previously executed. The [[\history|history]] command displays the list 50 queries (configurable) that you have executed.
 
     1> \history
      (1) select count(*) as 'Count' from $t
@@ -35,7 +35,7 @@ Along with line-editing functionality, jsqsh allows you to recall and edit entir
      (9) sp_who
     (10) select * from syscolumns
 
-You can then recall a previously executed statement using the **!_n_** where **_n_** is the history number of the command you wish to edit. You can edit the current you currently working on using your favorite editor using the `vi` or `emacs` command (see [[\buf-edit|\buf_edit]]) which will launch the editor defined in the **$EDITOR** environment variable to provide full screen query editing.
+You can then recall a previously executed statement using the **!_n_** where **_n_** is the history number of the command you wish to edit. You can edit the current you currently working on using your favorite editor using the `vi` or `emacs` command (see [[\buf-edit|buf_edit]]) which will launch the editor defined in the **$EDITOR** environment variable to provide full screen query editing.
 
     1> !7
     1> select * from STATISTICS_SAMPLE_TYPE
@@ -96,7 +96,7 @@ JSqsh provides extensive built-in help for every command.  To find out the comma
        -x, --update               Update a named connection with the current settings
        -U, --user=user            Username utilized for connection
 
-Additionally, every command has detailed documentation that can be viewed using the [[\help]] command with the name of the command you want help with:
+Additionally, every command has detailed documentation that can be viewed using the [[\help|help]] command with the name of the command you want help with:
 
     1> \help connect
 
@@ -120,7 +120,7 @@ and online reference of all commands is available in the [[Command Reference]].
 
 ## Aliasing
 
-Aliases are a way of creating alternative names for existing jsqsh commands. Aliases may even provide additional command line arguments for those commands. For example, if you wanted to use '?' instead of the [[\help]] command, you could use the [[\alias]] command like so:
+Aliases are a way of creating alternative names for existing jsqsh commands. Aliases may even provide additional command line arguments for those commands. For example, if you wanted to use '?' instead of the [[\help|help]] command, you could use the [[\alias|alias]] command like so:
 
     1> \alias ?='\help'
     1> ? alias
@@ -173,7 +173,7 @@ Many aspects of jsqsh's behavior can be configured using variables.  The list of
     | domain              | Windows domain used to establish connection               |
                                  ...
 
-So, for examples, to change the format that jsqsh uses to display TIMESTAMP data types you can change the $[[fmt_datetime]] variable using the [[\set]] command:
+So, for examples, to change the format that jsqsh uses to display TIMESTAMP data types you can change the $[[fmt_datetime]] variable using the [[\set|set]] command:
 
     1> select current_timestamp from dual;
     +-------------------------+
@@ -193,12 +193,12 @@ So, for examples, to change the format that jsqsh uses to display TIMESTAMP data
     +---------------------+
     1 row in results(first row: 0.2s; total: 0.2s)
 
-To display the value of a variable, you can use the [[\echo]] command with the variable name.  Note that variables may be used within any jsqsh command, in the same way that they could be used on a UNIX shell command line:
+To display the value of a variable, you can use the [[\echo|echo]] command with the variable name.  Note that variables may be used within any jsqsh command, in the same way that they could be used on a UNIX shell command line:
 
     1> \echo $fmt_datetime
     MM/dd/yyyy HH:mm:ss
 
-The [[\set]] command with no argument will display all configuration variables, and every configuration value has built-in help for it as well:
+The [[\set|set]] command with no argument will display all configuration variables, and every configuration value has built-in help for it as well:
 
     1> \help fmt_datetime
     VARIABLE
@@ -231,7 +231,7 @@ If the $[[expand]] variable is set to `true` (it defaults to `false`) then queri
 
 # Display styles
 
-Ever get tired of wading through isql's messy output when dealing with very wide result sets? JSqsh currently supports multiple separate display styles: `perfect`, `pretty`, `graphical`, `json`, `isql`, `csv`, `vertical`, `tree` and `discard`. The display style is switchable at any time while running via the [[style]] variable or by the **-m** flag to the [[\go]] command.
+Ever get tired of wading through isql's messy output when dealing with very wide result sets? JSqsh currently supports multiple separate display styles: `perfect`, `pretty`, `graphical`, `json`, `isql`, `csv`, `vertical`, `tree` and `discard`. The display style is switchable at any time while running via the [[style]] variable or by the **-m** flag to the [[\go|go]] command.
 
 ## Perfect
 
@@ -273,7 +273,7 @@ results in a window that looks like:
 
 ![Graphical format](https://sourceforge.net/p/jsqsh/wiki/Attachments/attachment/Query_results.jpg)
 
-In addition to the graphical table format shown here, every jsqsh command takes an option argument of **-g** or **--gui** (see [[options]]) that causes the text of that command to be displayed in a graphical window. For example, passing the flag to the [[\help]] command, like so:
+In addition to the graphical table format shown here, every jsqsh command takes an option argument of **-g** or **--gui** (see [[options]]) that causes the text of that command to be displayed in a graphical window. For example, passing the flag to the [[\help|help]] command, like so:
 
     1> \help --gui vars
 
@@ -403,7 +403,7 @@ A crosstab of day of week by state can be produced like so:
         | Thu       |  [NULL] |   [NULL] | 17.10000 |
         +-----------+---------+----------+----------+
 
-For more details, see the [[\go]] command.
+For more details, see the [[\go|go]] command.
 
 # DDL generation
 
@@ -411,7 +411,7 @@ Beyond just running queries against the database server, jsqsh has a number of c
 
 ## CREATE generation
 
-The [[\create]] command can be used to generate a table definition:
+The [[\create|create]] command can be used to generate a table definition:
 
     1> \create sysobjects
     CREATE TABLE sysobjects
@@ -443,11 +443,11 @@ The [[\create]] command can be used to generate a table definition:
         cache            smallint         NULL
     )
 
-Currently the [[\create]] command is limited to basic column definitions. Future versions of jsqsh will add support for RI related to the table as well (and possibly check constraints).
+Currently the [[\create|create]] command is limited to basic column definitions. Future versions of jsqsh will add support for RI related to the table as well (and possibly check constraints).
 
 ## INSERT generation
 
-The [[\insert]] command can be used to generate INSERT statements for populating tables:
+The [[\insert|insert]] command can be used to generate INSERT statements for populating tables:
 
     1> select * from pubs2..authors
     2> \insert --batch-size=2 authors
@@ -458,11 +458,11 @@ The [[\insert]] command can be used to generate INSERT statements for populating
     INSERT INTO authors (au_id, au_lname, au_fname, ...) VALUES (...
     go
 
-In addition, using the **--target-session** argument to [[\insert]] the INSERT statements can directly executed against another connection being managed by jsqsh to provide a basic server-to-server table copy function.
+In addition, using the **--target-session** argument to [[\insert|insert]] the INSERT statements can directly executed against another connection being managed by jsqsh to provide a basic server-to-server table copy function.
 
 ## SELECT generation
 
-The [[\select]] command can be used to generate SELECT statements based upon the definition of tables in the database. The command can generate WHERE clauses to join multiple tables based upon the RI between the tables or, optionally , by performing a "natural" join and joining columns of the same name and datatype.
+The [[\select|select]] command can be used to generate SELECT statements based upon the definition of tables in the database. The command can generate WHERE clauses to join multiple tables based upon the RI between the tables or, optionally , by performing a "natural" join and joining columns of the same name and datatype.
 
     1> \select --print titles titleauthor
     SELECT a.title_id,
@@ -486,9 +486,9 @@ The [[\select]] command can be used to generate SELECT statements based upon the
 
 Below is just a general list of other interesting features:
 
-* **Multiple active sessions**  You may have multiple connections open to multiple different servers simultaneously and easily switch between them. The output of one session can even be redirected into another session (see [[\session]]).
+* **Multiple active sessions**  You may have multiple connections open to multiple different servers simultaneously and easily switch between them. The output of one session can even be redirected into another session (see [[\session|session]]).
 * **Name connections** You can name connections, so that if you ever need to reconnect to a given server you can refer to the server as, say, "testdb" rather than providing all of the necessary connection information
 * **Tab completion** The tab key will attempt to complete the object name you are currently typing based upon the context of your SQL statement
-* **Batch SQL** The [[\call]] command allows you to prepare a statement containing "?" markers and execute it repeatedly utilizing values from a delimited file.
+* **Batch SQL** The [[\call|call]] command allows you to prepare a statement containing "?" markers and execute it repeatedly utilizing values from a delimited file.
 * **Stored procedure with return parameters** Jsqsh has special handling for calling stored procedures with output parameters, see [[storedprocs]] for details.
 * **Much more!** Please, please please. I spent a lot of time writing documentation. Use the **\help** command!!
